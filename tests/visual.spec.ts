@@ -38,6 +38,35 @@ test('the version selector opens the interactive classic site and returns to the
   await expect(mode).toHaveAttribute('aria-pressed', 'true')
 })
 
+test('version control stays in the header and dismisses without changing the page', async ({
+  page,
+}) => {
+  for (const path of ['/#top', '/versions/classic/index.html']) {
+    await page.goto(path)
+    const trigger = page.locator('header .version-switch summary')
+    const panel = page.getByRole('navigation', { name: '站点版本' })
+    for (const width of [972, 380, 320]) {
+      await page.setViewportSize({ width, height: 729 })
+      await trigger.click()
+      await expect(panel).toBeVisible()
+      const box = await panel.boundingBox()
+      expect(box!.x).toBeGreaterThanOrEqual(0)
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width)
+      await expect(panel.locator('[aria-current] b')).toHaveText(
+        path === '/#top' ? '新版' : '经典版',
+      )
+      await page.keyboard.press('Tab')
+      await expect(panel.getByRole('link')).toBeFocused()
+      await page.keyboard.press('Escape')
+      await expect(panel).toBeHidden()
+      await expect(trigger).toBeFocused()
+      await trigger.click()
+      await page.mouse.click(4, 4)
+      await expect(panel).toBeHidden()
+    }
+  }
+})
+
 for (const viewport of viewports) {
   test(`${viewport.name} renders the main views and videos without overflow, broken images or console errors`, async ({
     page,

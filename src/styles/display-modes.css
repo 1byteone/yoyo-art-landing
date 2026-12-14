@@ -352,9 +352,10 @@
   }
 }
 
-@media (max-width: 22.5rem) {
+@media (max-width: 28rem) {
   html:has(.site-shell) {
-    scroll-padding-top: calc(var(--reference-header-height) + 2.75rem + 0.75rem);
+    --shell-sticky-height: 5.875rem;
+    scroll-padding-top: calc(var(--shell-sticky-height) + 0.75rem);
   }
 
   .shell-header__inner {

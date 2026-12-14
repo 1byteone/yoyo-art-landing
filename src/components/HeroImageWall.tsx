@@ -1,6 +1,6 @@
 import { Images, Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { yoyoAssets } from '../data/yoyo-assets'
+import { sceneArtwork } from '../data/scene-artwork'
 import type { PreviewItem } from './ArtworkPreview'
 
 const marqueeRows = [
@@ -34,18 +34,32 @@ interface HeroImageWallProps {
   onPreview: (item: PreviewItem) => void
 }
 
+function asPreview(asset: (typeof sceneArtwork)[number]): PreviewItem {
+  return {
+    title: asset.title,
+    description: asset.content,
+    image: asset.path,
+    imageAlt: asset.content,
+    label: asset.id.toUpperCase() + ' / ' + asset.category,
+    details: [
+      { label: 'Source', value: asset.packId + ' · 高清版' },
+      { label: 'Canvas', value: asset.width + ' × ' + asset.height },
+      { label: 'Recommended', value: 'object-fit: contain' },
+    ],
+  }
+}
 function MarqueeTile({
   asset,
   onPreview,
   duplicate = false,
 }: {
-  asset: (typeof yoyoAssets)[number]
+  asset: (typeof sceneArtwork)[number]
   onPreview: HeroImageWallProps['onPreview']
   duplicate?: boolean
 }) {
   const content = (
     <>
-      <img src={asset.path} alt="" width={asset.width} height={asset.height} draggable={false} />
+      <img src={asset.card} alt="" width="768" height="512" draggable={false} />
       <span className="hero-marquee__tile-caption">
         <span>{asset.id.toUpperCase()}</span>
         <strong>{asset.title}</strong>
@@ -66,20 +80,7 @@ function MarqueeTile({
       type="button"
       className="hero-marquee__tile"
       aria-label={'打开场景详情：' + asset.title}
-      onClick={() =>
-        onPreview({
-          title: asset.title,
-          description: asset.content,
-          image: asset.path,
-          imageAlt: asset.content,
-          label: asset.id.toUpperCase() + ' / ' + asset.category,
-          details: [
-            { label: 'Source', value: asset.fileName },
-            { label: 'Canvas', value: asset.width + ' × ' + asset.height },
-            { label: 'Recommended', value: 'object-fit: ' + asset.objectFit },
-          ],
-        })
-      }
+      onClick={() => onPreview({ ...asPreview(asset), group: sceneArtwork.map(asPreview) })}
     >
       {content}
     </button>
@@ -146,8 +147,8 @@ export function HeroImageWall({ onPreview }: HeroImageWallProps) {
               <div className="hero-marquee__group hero-marquee__group--primary">
                 {row.indexes.map((index) => (
                   <MarqueeTile
-                    key={yoyoAssets[index].id}
-                    asset={yoyoAssets[index]}
+                    key={sceneArtwork[index].id}
+                    asset={sceneArtwork[index]}
                     onPreview={onPreview}
                   />
                 ))}
@@ -158,8 +159,8 @@ export function HeroImageWall({ onPreview }: HeroImageWallProps) {
               >
                 {row.indexes.map((index, itemIndex) => (
                   <MarqueeTile
-                    key={yoyoAssets[index].id + '-duplicate-' + itemIndex}
-                    asset={yoyoAssets[index]}
+                    key={sceneArtwork[index].id + '-duplicate-' + itemIndex}
+                    asset={sceneArtwork[index]}
                     onPreview={onPreview}
                     duplicate
                   />

@@ -7,7 +7,7 @@
   padding-inline: 0.4rem 0.7rem;
   border: thin solid var(--yoyo-rule);
   border-radius: var(--craft-control-radius);
-  background: var(--paper);
+  background: var(--paper) var(--button-pearl) center / 100% 100% no-repeat;
 }
 
 .shell-view-bar[data-mode='creative'][data-experiment] .shell-context a:is(:hover, :focus-visible) {
@@ -19,7 +19,7 @@
   inline-size: 1.45rem;
   block-size: 1.45rem;
   padding: 0.24rem;
-  background: var(--ornament-icon) center / contain no-repeat;
+  background: var(--base-iris) center / contain no-repeat;
   color: var(--paper);
 }
 
@@ -59,7 +59,7 @@
   padding: var(--craft-gap);
   border: thin solid var(--yoyo-rule);
   border-radius: var(--craft-radius);
-  background: var(--experiment-panel);
+  background: var(--experiment-panel) var(--bg-lab) right center / cover;
 }
 
 .shell-main[data-mode='creative'][data-experiment] .composition-controls {
@@ -69,7 +69,7 @@
 }
 
 .shell-main[data-mode='creative'][data-experiment] .day-night {
-  background: var(--craft-deep);
+  background: var(--craft-deep) var(--bg-panel) center / cover;
 }
 
 .shell-main[data-mode='creative'][data-experiment]
@@ -87,7 +87,6 @@
     .comparison-switch button,
     .expansion-segments button,
     .expansion-chip,
-    .composition-controls__foreground button,
     .composition-workbench__scene-controls button,
     .poster-stage__selector button,
     .module-palette button,
@@ -100,7 +99,6 @@
 .shell-main[data-mode='creative'][data-experiment]
   :is(
     .comparison-switch button,
-    .composition-controls__foreground button,
     .composition-workbench__scene-controls button,
     .module-palette button
   ) {
@@ -118,7 +116,6 @@
     .visual-dna__principle,
     .workflow-step,
     .industry-tab,
-    .composition-controls__foreground button,
     .comparison-switch button,
     .expansion-segments button,
     .poster-stage__selector button,
@@ -162,7 +159,7 @@
   position: absolute;
   inset: 0.28rem;
   border: 0 solid transparent;
-  border-image: var(--ornament-matte) 86 104 / 0.55rem stretch;
+  border-image: var(--frame-canvas) 36 / 0.55rem stretch;
   opacity: 0.6;
   content: '';
   pointer-events: none;
@@ -172,5 +169,41 @@
   .shell-main[data-mode='creative'][data-experiment] .composition-controls {
     border-block-start: thin solid var(--yoyo-rule);
     border-inline-start: 0;
+  }
+}
+
+.workflow-board .workflow-board__copy p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.workflow-board :is(.workflow-board__step, .workflow-board__asset, .workflow-step > span) {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.workflow-board .workflow-board__footer {
+  font-size: clamp(0.62rem, 2.4vw, 0.73rem);
+  letter-spacing: 0.03em;
+}
+.workflow-board .workflow-board__image {
+  background: #fdf3e4;
+}
+.workflow-board .workflow-board__copy h3 {
+  font-family: var(--sans);
+  font-weight: 700;
+}
+@media (max-width: 30rem) {
+  .workflow-board .workflow-board__footer {
+    padding-inline: 0.55rem;
+    gap: 0.35rem;
+    letter-spacing: 0;
+  }
+  .workflow-board .workflow-board__footer span:last-child {
+    white-space: nowrap;
+  }
+  .workflow-board .workflow-board__copy {
+    padding: 1.1rem;
+  }
+  .workflow-board .workflow-board__asset {
+    margin-top: 0.7rem;
   }
 }

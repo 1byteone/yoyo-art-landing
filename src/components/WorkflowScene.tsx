@@ -1,12 +1,12 @@
 import { ArrowRight, Check } from 'lucide-react'
 import { useState } from 'react'
 import { workflowSteps } from '../data/landing-content'
-import { yoyoAssets } from '../data/yoyo-assets'
+import { sceneArtwork } from '../data/scene-artwork'
 
 export function WorkflowScene() {
   const [activeIndex, setActiveIndex] = useState(0)
   const active = workflowSteps[activeIndex]
-  const activeAsset = yoyoAssets.find((asset) => asset.id === active.asset)
+  const activeAsset = sceneArtwork.find((asset) => asset.id === active.asset)
   if (!activeAsset) return null
 
   return (
@@ -52,7 +52,7 @@ export function WorkflowScene() {
               <p>{active.description}</p>
               <span className="workflow-board__asset">
                 <Check size={13} aria-hidden="true" /> {activeAsset.id.toUpperCase()} ·{' '}
-                {activeAsset.title}
+                {activeAsset.title} · 高清版
               </span>
             </div>
             <div className="workflow-board__image">

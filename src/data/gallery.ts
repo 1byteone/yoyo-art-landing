@@ -1,4 +1,4 @@
-import { yoyoAssets } from './yoyo-assets'
+import { sceneArtwork } from './scene-artwork'
 
 export type GalleryCategory = 'illustration' | 'spatial' | 'identity' | 'experiments'
 
@@ -20,7 +20,7 @@ const categoryLabels = {
   Experiments: ['experiments', '实验'],
 } as const
 
-export const galleryItems: GalleryItem[] = yoyoAssets.map((asset, index) => {
+export const galleryItems: GalleryItem[] = sceneArtwork.map((asset, index) => {
   const [category, categoryLabel] = categoryLabels[asset.category]
   return {
     id: asset.id,

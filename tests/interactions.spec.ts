@@ -152,8 +152,8 @@ test('individual experiments, works and the asset catalog remain interactive', a
   await page.getByRole('searchbox', { name: '搜索资产名称、ID、路径或用途' }).fill('Warm Ivory')
   await expect(page.getByTestId('asset-entry')).toHaveCount(1)
   await page.getByTestId('asset-entry').click()
-  await expect(page.getByRole('dialog')).toContainText('尚无可验证文件')
-  await expect(page.getByRole('dialog').locator('img')).toHaveCount(0)
+  await expect(page.getByRole('dialog')).toContainText('1254 × 1254')
+  await expect(page.getByRole('dialog').locator('img')).toHaveJSProperty('naturalWidth', 1254)
   await page.getByRole('button', { name: '关闭预览' }).click()
 
   await page
@@ -308,13 +308,17 @@ test('asset categories, status filters and source metadata stay truthful', async
   await page.getByRole('button', { name: '49 项辅助' }).click()
   await expect(page.locator('.asset-explorer__results')).toContainText('49 项匹配')
 
-  await page.locator('.asset-select select').nth(1).selectOption('Missing')
+  await expect(page.locator('.asset-select option[value="Missing"]')).toHaveCount(0)
+  await page.getByRole('searchbox').fill('新生成')
   await expect(page.locator('.asset-explorer__results')).toContainText('22 项匹配')
-  await expect(page.locator('.asset-status[data-status="Missing"]')).toHaveCount(12)
-  await expect(page.getByTestId('asset-entry').first()).toContainText('缺失')
+  await page.getByRole('searchbox').clear()
+  await page.locator('.asset-select select').nth(1).selectOption('Available')
+  await expect(page.locator('.asset-explorer__results')).toContainText('17 项匹配')
+  await expect(page.locator('.asset-status[data-status="Available"]')).toHaveCount(12)
+  await expect(page.getByTestId('asset-entry').first()).toContainText('新生成')
 
   await page.locator('.asset-select select').nth(1).selectOption('Integrated')
-  await expect(page.locator('.asset-explorer__results')).toContainText('27 项匹配')
+  await expect(page.locator('.asset-explorer__results')).toContainText('32 项匹配')
   await page.getByRole('button', { name: '16 张主图' }).click()
   await page.getByTestId('asset-entry').first().click()
   await expect(page.getByRole('dialog')).toContainText('384 × 256')

@@ -1,5 +1,6 @@
 import { RotateCcw } from 'lucide-react'
-import { useState } from 'react'
+import { useEditHistory } from './useEditHistory'
+import { EditControls } from './EditControls'
 
 const palette = [
   { id: 'purple', label: 'Purple', value: '#7139E8' },
@@ -22,15 +23,19 @@ const initialModules = [
   false,
 ]
 
-export function ModularPlayground() {
-  const [modules, setModules] = useState(initialModules)
-  const [colorIndex, setColorIndex] = useState(0)
+const defaults = { modules: initialModules, colorIndex: 0 }
+export function ModularPlayground({ creative }: { creative: boolean }) {
+  const history = useEditHistory(defaults)
+  const { value, commit } = history
+  const { modules, colorIndex } = value
+  const atDefault = colorIndex === 0 && modules.every((placed, i) => placed === initialModules[i])
   const activeColor = palette[colorIndex]
   const placedCount = modules.filter(Boolean).length
 
   const toggleModule = (index: number) => {
-    setModules((current) =>
-      current.map((placed, itemIndex) => (itemIndex === index ? !placed : placed)),
+    commit(
+      { ...value, modules: modules.map((placed, i) => (i === index ? !placed : placed)) },
+      (modules[index] ? '移除' : '放置') + '模块 ' + String(index + 1).padStart(2, '0'),
     )
   }
 
@@ -57,7 +62,10 @@ export function ModularPlayground() {
                 aria-label={color.label}
                 aria-pressed={colorIndex === index}
                 className={colorIndex === index ? 'is-active' : ''}
-                onClick={() => setColorIndex(index)}
+                onClick={() =>
+                  index !== colorIndex &&
+                  commit({ ...value, colorIndex: index }, '切换颜色 · ' + color.label)
+                }
               >
                 <span style={{ backgroundColor: color.value }} />
               </button>
@@ -68,10 +76,28 @@ export function ModularPlayground() {
             <span>
               {placedCount} / {modules.length} MODULES
             </span>
-            <button type="button" className="text-link" onClick={() => setModules(initialModules)}>
-              <RotateCcw size={14} aria-hidden="true" /> 重置构图
-            </button>
+            {!creative && (
+              <button
+                type="button"
+                className="text-link"
+                onClick={() => commit({ ...value, modules: initialModules }, '重置位置')}
+              >
+                <RotateCcw size={14} aria-hidden="true" /> 重置构图
+              </button>
+            )}
+            {creative && (
+              <span className="edit-status" role="status">
+                {history.message || '点击格子放置或移除'}
+              </span>
+            )}
           </div>
+          {creative && (
+            <EditControls
+              history={history}
+              atDefault={atDefault}
+              onReset={() => commit(defaults, '重置构图')}
+            />
+          )}
         </div>
         <div
           className="module-board"

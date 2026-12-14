@@ -1,14 +1,31 @@
-:is(.shell-main, .shell-view-bar)[data-mode='creative'] {
+:is(.shell-main, .shell-view-bar, .command-palette)[data-mode='creative'] {
   --ornament-frame: url('/assets/creative-ui/card-outer-frame.webp');
   --ornament-matte: url('/assets/creative-ui/card-inner-frame.webp');
   --ornament-mount: url('/assets/creative-ui/image-edgemount.webp');
-  --ornament-button: url('/assets/creative-ui/button-primary-inlay.webp');
+  --ornament-button: url('/assets/creative-core/button-lime.webp');
   --ornament-icon: url('/assets/creative-ui/icon-plinth.webp');
   --ornament-sweep: url('/assets/creative-ui/effect-focus-sweep.webp');
+  --frame-print: url('/assets/creative-core/frame-print.webp');
+  --frame-preview: url('/assets/creative-core/frame-preview.webp');
+  --frame-canvas: url('/assets/creative-core/frame-canvas.webp');
+  --button-pearl: url('/assets/creative-core/button-pearl.webp');
+  --button-iris: url('/assets/creative-core/button-iris.webp');
+  --base-ink: url('/assets/creative-core/base-ink.webp');
+  --base-iris: url('/assets/creative-core/base-iris.webp');
+  --base-milk: url('/assets/creative-core/base-milk.webp');
+  --bg-stage: url('/assets/creative-core/bg-stage.webp');
+  --bg-lab: url('/assets/creative-core/bg-lab.webp');
+  --bg-panel: url('/assets/creative-core/bg-panel.webp');
+  --ornament-endcap: url('/assets/creative-ui/chart-track-endcap.webp');
+  --ornament-focus: url('/assets/creative-ui/form-focus-corner.webp');
 }
 
 .shell-main[data-mode='creative']
-  :is(.key-stage__canvas, .lab-directory__links a[data-preview])::before {
+  :is(
+    .key-stage__canvas,
+    .lab-directory__links a[data-preview],
+    .scene-wall-view .hero-marquee
+  )::before {
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -91,7 +108,7 @@
   grid-template: 'icon title arrow' auto 'icon description arrow' auto / auto minmax(0, 1fr) auto;
   column-gap: clamp(0.55rem, 1.6vw, 1rem);
   padding: 0.95rem clamp(0.65rem, 1.65vw, 1.2rem);
-  background: linear-gradient(115deg, var(--yoyo-tint), var(--paper) 70%);
+  background: var(--paper) var(--bg-lab) right center / cover;
 }
 
 .shell-main[data-mode='creative']
@@ -100,7 +117,7 @@
   position: absolute;
   inset: 0.2rem;
   border: 0 solid transparent;
-  border-image: var(--ornament-matte) 86 104 / 0.4rem stretch;
+  border-image: var(--frame-print) 36 / 0.4rem stretch;
   opacity: 0.33;
   content: '';
   pointer-events: none;
@@ -108,20 +125,20 @@
 
 .shell-main[data-mode='creative'] .lab-directory__section-icon {
   display: grid;
-  inline-size: clamp(2.15rem, 4vw, 2.75rem);
+  inline-size: clamp(3rem, 5vw, 4rem);
   aspect-ratio: 1;
   grid-area: icon;
   place-items: center;
   border: thin solid var(--yoyo-rule);
   border-radius: var(--craft-control-radius);
-  background: var(--paper);
+  background: var(--base-milk) center / contain no-repeat;
   color: var(--purple-deep);
 }
 
-.shell-main[data-mode='creative'] .lab-directory__section-icon svg {
-  inline-size: 1.2rem;
-  block-size: 1.2rem;
-  stroke-width: 1.65;
+.shell-main[data-mode='creative'] .lab-directory__section-icon img {
+  inline-size: 91%;
+  block-size: auto;
+  filter: drop-shadow(0 0.16rem 0.1rem #30117628);
 }
 
 .shell-main[data-mode='creative'] .lab-directory__links a:has(.lab-directory__section-icon) > svg {
@@ -153,21 +170,6 @@
   block-size: 1.45rem;
   padding: 0.26rem;
   background: var(--ornament-icon) center / 100% 100% no-repeat;
-}
-
-.shell-main[data-mode='creative'] .key-stage__actions .key-stage__download {
-  position: relative;
-}
-
-.shell-main[data-mode='creative'] .key-stage__download::before,
-.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
-  .artwork-dialog__download::before {
-  position: absolute;
-  inset: 0.09rem;
-  border: 0 solid transparent;
-  border-image: var(--ornament-button) 36 76 / 0.5rem 1.25rem stretch;
-  content: '';
-  pointer-events: none;
 }
 
 .shell-main[data-mode='creative'] .asset-grid {
@@ -203,7 +205,7 @@
   position: absolute;
   inset: 0.2rem;
   border: 0 solid transparent;
-  border-image: var(--ornament-matte) 86 104 / 0.4rem stretch;
+  border-image: var(--frame-print) 36 / 0.4rem stretch;
   content: '';
   pointer-events: none;
 }
@@ -256,19 +258,19 @@
 }
 
 .shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
-  .artwork-dialog__image-wrap:not(.is-empty) {
+  .artwork-dialog__image-wrap {
   position: relative;
   padding: var(--craft-gap);
   background: var(--yoyo-grid), var(--craft-panel);
 }
 
 .shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
-  .artwork-dialog__image-wrap:not(.is-empty)::before {
+  .artwork-dialog__image-wrap::before {
   position: absolute;
   z-index: 1;
   inset: 0.25rem;
   border: 0 solid transparent;
-  border-image: var(--ornament-frame) 100 180 / 1.55rem 2.55rem stretch;
+  border-image: var(--frame-preview) 36 / 0.75rem stretch;
   content: '';
   pointer-events: none;
 }
@@ -328,7 +330,9 @@
   padding: 0.55rem 0.95rem;
   border: 0;
   border-radius: var(--craft-control-radius);
-  background: var(--craft-accent);
+  background:
+    linear-gradient(#b8f32f88, #b8f32f88),
+    var(--craft-accent) var(--ornament-button) center / 100% 100% no-repeat;
   color: var(--ink);
   font-size: var(--body-font-size);
 }
@@ -344,7 +348,7 @@
   height: var(--craft-control-size);
   border: 0;
   border-radius: var(--craft-control-radius);
-  background: var(--craft-deep) var(--ornament-icon) center / contain no-repeat;
+  background: var(--craft-deep) var(--base-ink) center / contain no-repeat;
   color: var(--paper);
 }
 
@@ -396,7 +400,13 @@
     position: absolute;
     z-index: 2;
     inset: 0;
-    background: var(--ornament-sweep) left bottom / min(100%, 31rem) auto no-repeat;
+    background:
+      radial-gradient(
+        circle 12rem at var(--light-x, 20%) var(--light-y, 76%),
+        #ddcaff88,
+        transparent
+      ),
+      var(--ornament-sweep) left bottom / min(100%, 31rem) auto no-repeat;
     content: '';
     opacity: 0;
     mix-blend-mode: screen;
@@ -406,7 +416,9 @@
 
   .shell-main[data-mode='creative'] .lab-directory__links a[data-preview]::after {
     z-index: -1;
-    background-position: left 76%;
+    background-position:
+      center,
+      left 76%;
   }
 
   .shell-main[data-mode='creative'] .key-stage:has(:focus-visible) .key-stage__canvas::after,

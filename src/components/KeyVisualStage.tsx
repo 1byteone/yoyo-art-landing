@@ -1,18 +1,45 @@
+import { setAmbientColor } from './ambientColor'
 import { Crop, Download, Maximize2 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { visualFormats } from '../data/expansion-content'
 import { AssetImage } from './AssetImage'
 import type { PreviewItem } from './ArtworkPreview'
 
-export function KeyVisualStage({ onPreview }: { onPreview: (item: PreviewItem) => void }) {
+function toPreview({ title, use, asset }: (typeof visualFormats)[number]): PreviewItem {
+  return {
+    title,
+    description: use,
+    image: asset.path,
+    imageAlt: title + '的等距模块世界',
+    details: [{ label: '尺寸 / 格式', value: asset.dimensions + ' / ' + asset.format }],
+  }
+}
+export function KeyVisualStage({
+  onPreview,
+  creative,
+}: {
+  creative?: boolean
+  onPreview: (item: PreviewItem) => void
+}) {
   const [activeShape, setActiveShape] = useState(visualFormats[0].shape)
   const [showGuide, setShowGuide] = useState(false)
   const active = visualFormats.find(({ shape }) => shape === activeShape) ?? visualFormats[0]
+  const canvas = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!creative) return
+    const surface = canvas.current
+    const image = surface?.querySelector('img')
+    if (!image) return
+    const sample = () => setAmbientColor(image, surface)
+    if (image.complete) sample()
+    else image.addEventListener('load', sample)
+    return () => image.removeEventListener('load', sample)
+  }, [creative, active])
   const imageAlt = active.title + '的等距模块世界'
 
   return (
     <section className="key-stage" id="key-visuals" aria-labelledby="key-stage-title">
-      <div className="key-stage__canvas" data-shape={active.shape}>
+      <div ref={canvas} className="key-stage__canvas" data-shape={active.shape}>
         <div className="key-stage__art-space">
           <div className="key-stage__print">
             <AssetImage key={active.asset.id} asset={active.asset} alt={imageAlt} />
@@ -68,20 +95,7 @@ export function KeyVisualStage({ onPreview }: { onPreview: (item: PreviewItem) =
             type="button"
             className="key-stage__utility"
             aria-label={'预览' + active.title}
-            onClick={() =>
-              onPreview({
-                title: active.title,
-                description: active.use,
-                image: active.asset.path,
-                imageAlt,
-                details: [
-                  {
-                    label: '尺寸 / 格式',
-                    value: active.asset.dimensions + ' / ' + active.asset.format,
-                  },
-                ],
-              })
-            }
+            onClick={() => onPreview({ ...toPreview(active), group: visualFormats.map(toPreview) })}
           >
             <Maximize2 aria-hidden="true" /> 放大原图
           </button>

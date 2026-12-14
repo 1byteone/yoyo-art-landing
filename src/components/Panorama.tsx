@@ -92,6 +92,13 @@ export function Panorama({ asset, title, note }: PanoramaProps) {
       <figcaption className="panorama__caption">
         <span id={instructionsId}>拖动、滚轮或按左右方向键平移。{note}</span>
         <span>位置 {position}%</span>
+        <meter
+          className="panorama__progress"
+          min={0}
+          max={100}
+          value={position}
+          aria-hidden="true"
+        />
       </figcaption>
     </figure>
   )

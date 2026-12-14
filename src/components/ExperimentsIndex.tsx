@@ -1,22 +1,14 @@
-import {
-  ArrowRight,
-  Film,
-  PanelsTopLeft,
-  Search,
-  Shapes,
-  Workflow,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowRight, Search } from 'lucide-react'
 import { expandedAsset, type ExpandedAsset } from '../data/expanded-assets'
 import { dayNightScenes } from '../data/expansion-content'
 import { experimentDirectory } from '../data/landing-content'
 import { AssetImage } from './AssetImage'
 
-const sectionIcons: Partial<Record<(typeof experimentDirectory)[number]['href'], LucideIcon>> = {
-  '#style': Shapes,
-  '#applications': PanelsTopLeft,
-  '#motion-poster': Film,
-  '#workflow-scene': Workflow,
+const sectionIcons: Partial<Record<(typeof experimentDirectory)[number]['href'], string>> = {
+  '#style': 'style',
+  '#applications': 'applications',
+  '#motion-poster': 'motion',
+  '#workflow-scene': 'workflow',
 }
 
 const previews: Partial<
@@ -63,7 +55,7 @@ export function ExperimentsIndex({
       <nav className="lab-directory__links" aria-label="实验目录">
         {experimentDirectory.map((experiment) => {
           const preview = creative ? previews[experiment.href] : undefined
-          const SectionIcon = creative ? sectionIcons[experiment.href] : undefined
+          const icon = creative ? sectionIcons[experiment.href] : undefined
           return (
             <a href={experiment.href} key={experiment.href} data-preview={preview?.kind}>
               {preview && (
@@ -78,9 +70,9 @@ export function ExperimentsIndex({
                   ))}
                 </span>
               )}
-              {SectionIcon && (
+              {icon && (
                 <span className="lab-directory__section-icon" aria-hidden="true">
-                  <SectionIcon />
+                  <img src={`/assets/creative-studio/${icon}.webp`} width="64" height="64" alt="" />
                 </span>
               )}
               <strong>{experiment.label}</strong>

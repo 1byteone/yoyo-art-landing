@@ -4,7 +4,7 @@ import { AssetImage } from './AssetImage'
 
 const workshop = expandedAsset('media-generation-01-modular-build-workshop-')
 
-export function HeroGallery() {
+export function HeroGallery({ creative }: { creative: boolean }) {
   return (
     <section className="home-view" id="top" aria-labelledby="hero-title">
       <div className="shell-width">
@@ -29,7 +29,11 @@ export function HeroGallery() {
             />
           </div>
         </div>
-        <nav className="home-view__links" aria-label="探索 YOYO">
+        <nav
+          className="home-view__links"
+          data-mode={creative ? 'creative' : undefined}
+          aria-label="探索 YOYO"
+        >
           <a href="#experiments">
             <strong>试试交互</strong>
             <span>搭建场景、切换昼夜和编辑图层</span>

@@ -16,6 +16,10 @@ import './styles/product-surfaces.css'
 import './styles/creative-ornaments.css'
 import './styles/experiment-detail.css'
 import './styles/work-collection.css'
+import './styles/creative-utilities.css'
+import './styles/creative-studio.css'
+import './styles/creative-viewer.css'
+import './styles/creative-workbench.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

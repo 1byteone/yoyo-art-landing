@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { galleryCategories, galleryItems } from '../data/gallery'
-import { yoyoAssets } from '../data/yoyo-assets'
+import { sceneArtwork } from '../data/scene-artwork'
 import type { PreviewItem } from './ArtworkPreview'
 
 interface GalleryArchiveProps {
@@ -19,6 +19,22 @@ export function GalleryArchive({ onPreview }: GalleryArchiveProps) {
     [activeCategory],
   )
 
+  function asPreview(item: (typeof galleryItems)[number]): PreviewItem {
+    const asset = sceneArtwork[item.index - 1]
+    return {
+      title: item.title,
+      description: item.description,
+      image: item.image,
+      imageAlt: item.alt,
+      label: item.categoryLabel + ' · ' + asset.id.toUpperCase(),
+      details: [
+        { label: '项目类别', value: item.categoryLabel },
+        { label: '高清场景', value: asset.packId + ' · ' + asset.width + ' × ' + asset.height },
+        { label: '构图方式', value: asset.usage },
+        { label: '交互方式', value: '分类筛选 / 键盘可访问详情' },
+      ],
+    }
+  }
   return (
     <section className="gallery-archive" id="gallery" aria-labelledby="gallery-title">
       <div className="gallery-archive__inner">
@@ -58,31 +74,21 @@ export function GalleryArchive({ onPreview }: GalleryArchiveProps) {
         {visibleItems.length > 0 ? (
           <div className="gallery-grid" aria-live="polite" data-testid="gallery-grid" data-reveal>
             {visibleItems.map((item) => {
-              const asset = yoyoAssets[item.index - 1]
+              const asset = sceneArtwork[item.index - 1]
               return (
                 <button
                   className={'gallery-tile gallery-tile--' + item.index}
                   type="button"
                   key={item.id}
                   onClick={() =>
-                    onPreview({
-                      title: item.title,
-                      description: item.description,
-                      image: item.image,
-                      imageAlt: item.alt,
-                      label: item.categoryLabel + ' · ' + asset.id.toUpperCase(),
-                      details: [
-                        { label: '项目类别', value: item.categoryLabel },
-                        { label: '视觉资产', value: asset.fileName },
-                        { label: '构图方式', value: asset.usage },
-                        { label: '交互方式', value: '分类筛选 / 键盘可访问详情' },
-                      ],
-                    })
+                    onPreview({ ...asPreview(item), group: visibleItems.map(asPreview) })
                   }
                 >
                   <span className="gallery-tile__image">
                     <img
                       src={item.image}
+                      srcSet={asset.card + ' 768w, ' + item.image + ' ' + asset.width + 'w'}
+                      sizes="(max-width: 44rem) 92vw, (max-width: 64rem) 46vw, 25vw"
                       alt={item.alt}
                       width={asset.width}
                       height={asset.height}

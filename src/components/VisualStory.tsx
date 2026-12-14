@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { visualPrinciples } from '../data/landing-content'
-import { yoyoAssets } from '../data/yoyo-assets'
+import { sceneArtwork } from '../data/scene-artwork'
 
 const principleAssets = [0, 3, 14, 8, 5]
 const colorTokens = [
@@ -15,7 +15,7 @@ export function VisualStory() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [activeColor, setActiveColor] = useState(0)
   const activePrinciple = visualPrinciples[activeIndex]
-  const activeAsset = yoyoAssets[principleAssets[activeIndex]]
+  const activeAsset = sceneArtwork[principleAssets[activeIndex]]
   const activeToken = colorTokens[activeColor]
 
   return (
@@ -69,7 +69,12 @@ export function VisualStory() {
             style={{ '--visual-accent': activeToken.value } as React.CSSProperties}
           >
             <div className="visual-dna__sample-image">
-              <img src={activeAsset.path} alt={activeAsset.content} width="384" height="256" />
+              <img
+                src={activeAsset.path}
+                alt={activeAsset.content}
+                width={activeAsset.width}
+                height={activeAsset.height}
+              />
               <span className="visual-dna__sample-index">{activePrinciple.number} / 05</span>
               <span className="visual-dna__sample-caption">{activeAsset.title}</span>
             </div>

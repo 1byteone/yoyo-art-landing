@@ -81,7 +81,7 @@ export function InterfaceSystem({ onOpenCommands }: { onOpenCommands: () => void
             <h2 id="inventory-breakdown">扩展素材构成</h2>
             <strong>{expandedAssets.length} 项</strong>
           </header>
-          <p>选择一类素材，更新右侧的导出范围。</p>
+          <p>选择素材类型，同步更新导出范围。</p>
           <div className="inventory-chart" role="group" aria-label="按素材类型筛选清单">
             {breakdown.map(({ id, label, count }) => (
               <button

@@ -1,3 +1,4 @@
+import { useGalleryLight } from './components/useGalleryLight'
 import { ArrowLeft } from 'lucide-react'
 import {
   useEffect,
@@ -58,6 +59,7 @@ export default function App() {
   const experimentDetail =
     route.area === 'lab' && Boolean(route.label) && route.view !== 'interface-system'
   const main = useRef<HTMLElement>(null)
+  useGalleryLight(main, mode === 'creative' && route.area !== 'home', route.view)
   const previousView = useRef(route.view)
 
   useEffect(() => {
@@ -146,7 +148,7 @@ export default function App() {
         />
       </main>
       <SiteFooter />
-      <CommandPalette open={commandsOpen} onClose={() => setCommandsOpen(false)} />
+      <CommandPalette open={commandsOpen} mode={mode} onClose={() => setCommandsOpen(false)} />
     </div>
   )
 }
@@ -162,8 +164,10 @@ function ViewContent({
 }) {
   const [preview, setPreview] = useState<PreviewItem | null>(null)
   const views: Record<string, ReactNode> = {
-    top: <HeroGallery />,
-    'expanded-visuals': <ExpandedVisuals view="expanded-visuals" onPreview={setPreview} />,
+    top: <HeroGallery creative={creative} />,
+    'expanded-visuals': (
+      <ExpandedVisuals view="expanded-visuals" onPreview={setPreview} creative={creative} />
+    ),
     mascot: <ExpandedVisuals view="mascot" onPreview={setPreview} creative={creative} />,
     mockups: <ExpandedVisuals view="mockups" onPreview={setPreview} creative={creative} />,
     'icon-system': (
@@ -185,20 +189,20 @@ function ViewContent({
     experiments: <ExperimentsIndex creative={creative} onOpenCommands={onOpenCommands} />,
     'interface-system': <InterfaceSystem onOpenCommands={onOpenCommands} />,
     style: <VisualStory />,
-    composition: <CompositionPlayground />,
+    composition: <CompositionPlayground creative={creative} />,
     applications: <ApplicationsShowcase />,
-    'scene-experiments': <ExpandedExperiments />,
+    'scene-experiments': <ExpandedExperiments creative={creative} />,
     'motion-poster': <MotionPoster />,
     'workflow-scene': <WorkflowScene />,
-    'modular-playground': <ModularPlayground />,
-    assets: <AssetExplorer onPreview={setPreview} />,
+    'modular-playground': <ModularPlayground creative={creative} />,
+    assets: <AssetExplorer creative={creative} onPreview={setPreview} />,
   }
 
   return (
     <>
       {views[view]}
       <ScrollReveal />
-      <ArtworkPreview item={preview} onClose={() => setPreview(null)} />
+      <ArtworkPreview creative={creative} item={preview} onClose={() => setPreview(null)} />
     </>
   )
 }

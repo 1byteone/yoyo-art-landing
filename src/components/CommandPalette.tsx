@@ -12,7 +12,15 @@ const commands = [
   { href: '#interface-system', label: '界面系统', group: '实验' },
 ]
 
-export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function CommandPalette({
+  open,
+  mode,
+  onClose,
+}: {
+  open: boolean
+  mode: 'simple' | 'creative'
+  onClose: () => void
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const linksRef = useRef<HTMLUListElement>(null)
@@ -40,6 +48,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     <dialog
       ref={dialogRef}
       className="command-palette craft-dialog"
+      data-mode={mode}
       aria-labelledby="command-title"
       onCancel={(event) => {
         event.preventDefault()

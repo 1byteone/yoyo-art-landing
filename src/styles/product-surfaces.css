@@ -223,8 +223,7 @@
   position: relative;
   isolation: isolate;
   padding: 0;
-  background:
-    var(--yoyo-grid), radial-gradient(ellipse at 50% 55%, var(--purple-deep), var(--craft-deep) 82%);
+  background: var(--craft-deep) var(--bg-stage) center / cover;
 }
 
 .shell-main[data-mode='creative'] .key-stage__art-space {
@@ -271,12 +270,14 @@
   border-radius: var(--craft-control-radius);
 }
 .shell-main[data-mode='creative'] .key-stage__actions .key-stage__download {
-  border-color: var(--craft-accent);
-  background: var(--craft-accent);
+  border-color: transparent;
+  background:
+    linear-gradient(#b8f32f88, #b8f32f88),
+    var(--craft-accent) var(--ornament-button) center / 100% 100% no-repeat;
   color: var(--ink);
 }
 .shell-main[data-mode='creative'] .key-stage__actions .key-stage__download:hover {
-  background: var(--paper);
+  filter: brightness(1.06);
 }
 
 .shell-main[data-mode='creative'] :is(.expansion-card, .expansion-collection, .video-card) {

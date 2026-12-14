@@ -15,12 +15,14 @@
   </head>
   <body>
     <div id="root"></div>
-    <details class="version-switch">
-      <summary>版本 · 经典版</summary>
+    <details class="version-switch" hidden>
+      <summary aria-label="切换站点版本，当前为经典版"><span>经典版</span></summary>
       <nav aria-label="站点版本">
-        <a href="/">新版</a>
-        <span aria-current="page">经典版</span>
+        <strong>站点版本</strong>
+        <a href="/" aria-label="新版"><b>新版</b><small>按栏目浏览，独立页面</small></a>
+        <span aria-current="page"><b>经典版</b><small>单页滚动，连续浏览</small></span>
       </nav>
     </details>
+    <script type="module" src="/versions/version-switch.js"></script>
   </body>
 </html>

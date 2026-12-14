@@ -1,7 +1,7 @@
 .shell-view-bar[data-mode='creative']:has(.shell-work-nav) {
   position: sticky;
   z-index: calc(var(--z-controls) - 1);
-  inset-block-start: var(--reference-header-height);
+  inset-block-start: var(--shell-sticky-height, var(--reference-header-height));
 }
 
 .shell-view-bar[data-mode='creative'] .shell-work-nav a {
@@ -109,7 +109,7 @@
   position: absolute;
   inset: 0.22rem;
   border: 0 solid transparent;
-  border-image: var(--ornament-matte) 86 104 / 0.43rem stretch;
+  border-image: var(--frame-print) 36 / 0.43rem stretch;
   opacity: 0.46;
   content: '';
   pointer-events: none;
@@ -120,7 +120,7 @@
   z-index: 1;
   border: 0;
   border-radius: var(--craft-control-radius);
-  background: var(--craft-deep) var(--ornament-icon) center / contain no-repeat;
+  background: var(--craft-deep) var(--base-iris) center / contain no-repeat;
   color: var(--paper);
 }
 

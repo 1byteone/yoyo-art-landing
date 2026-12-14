@@ -281,18 +281,6 @@
   object-fit: contain;
 }
 
-.artwork-dialog__image-wrap.is-empty {
-  background:
-    linear-gradient(135deg, transparent 49.8%, rgba(29, 41, 36, 0.05) 50%, transparent 50.2%),
-    #f4f3ed;
-}
-
-.artwork-dialog__image-wrap.is-empty span {
-  color: var(--muted);
-  font-family: var(--serif);
-  font-size: 23px;
-}
-
 .artwork-dialog__copy {
   display: flex;
   flex-direction: column;
@@ -432,4 +420,28 @@
     width: 34px;
     height: 34px;
   }
+}
+
+.artwork-dialog .artwork-dialog__copy .scene-version {
+  min-height: 2.5rem;
+  flex-shrink: 0;
+  padding: 0;
+  color: var(--purple-deep);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+  font: 600 0.85rem var(--sans);
+}
+.artwork-dialog .viewer-shell .artwork-dialog__copy .scene-version {
+  color: var(--craft-accent);
+}
+.site-shell .asset-entry__preview[data-light-effect],
+.artwork-dialog .artwork-dialog__image-wrap[data-light-effect] {
+  background: #281644 url('/assets/auxiliary/29-gallery-background-texture.webp') center/cover;
+}
+
+.asset-size {
+  white-space: nowrap;
 }

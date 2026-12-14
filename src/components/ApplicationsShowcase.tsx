@@ -92,8 +92,8 @@ export function ApplicationsShowcase() {
               <img
                 src={active.image}
                 alt={active.imageAlt}
-                width="384"
-                height="256"
+                width="1920"
+                height="1280"
                 loading="lazy"
               />
               <span className="application-preview__art-label">{active.label}</span>

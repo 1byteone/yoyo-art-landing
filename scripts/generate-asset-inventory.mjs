@@ -104,9 +104,14 @@ const auxiliaryRows = await Promise.all(
       }),
     )
     const missingFiles = files.filter(({ fileStats }) => !fileStats)
-    if (asset.status === 'Integrated' && missingFiles.length) {
+    if (asset.bytes && files[0]?.fileStats?.size !== asset.bytes)
+      throw new Error('Auxiliary asset size mismatch on ' + asset.id)
+    if (
+      (asset.status === 'Integrated' || asset.status === 'Available') &&
+      (missingFiles.length || !files.length)
+    ) {
       throw new Error(
-        'Integrated asset ' +
+        'Auxiliary asset ' +
           asset.id +
           ' has missing paths: ' +
           missingFiles.map(({ file }) => file).join(', '),
@@ -189,11 +194,11 @@ const document = [
     (status) => '| Auxiliary status: ' + status + ' | ' + statusCounts[status] + ' |',
   ),
   '',
-  'The 16 gallery images are 384 × 256 WebP crops from the original contact sheet. The expanded pack adds independent high-resolution scenes, transparent modules, icons, stickers, mockups, experiments and videos under public/assets/expanded/.',
+  'The 16 primary files are 384 × 256 WebP crops from the original contact sheet. The expanded pack adds independent high-resolution scenes, transparent modules, icons, stickers, mockups, experiments and videos under public/assets/expanded/.',
   '',
   '## Contact Sheet',
   '',
-  'The original expanded 4 × 4 scene contact sheet is included at [`public/assets/expanded/core/yoyo-16-scenes-contact-sheet.jpg`](../public/assets/expanded/core/yoyo-16-scenes-contact-sheet.jpg). The 16 lightweight gallery crops remain available for the marquee and card grids.',
+  'The original expanded 4 × 4 scene contact sheet is included at [`public/assets/expanded/core/yoyo-16-scenes-contact-sheet.jpg`](../public/assets/expanded/core/yoyo-16-scenes-contact-sheet.jpg). The 16 crops remain available through the asset library. The gallery and experiments use separate 1920 × 1280 illustrations matched by scene number. Card derivatives in `public/assets/scene-cards/` are 768 × 512 and do not count as independent works.',
   '',
   '## Primary Illustrations',
   '',
@@ -202,6 +207,8 @@ const document = [
   ...primaryRows.map((row) => '| ' + row.map(escapeTable).join(' | ') + ' |'),
   '',
   '## Auxiliary Assets',
+  '',
+  'The 22 new WebP files under `public/assets/auxiliary/` are AI-generated illustrations. See [individual prompts and provenance](asset-packs/auxiliary-prompts.md).',
   '',
   'Statuses are restricted to `Available`, `Integrated`, `Needs Optimization`, `Missing`, and `Rejected`. `Integrated` can refer to an existing image used in a composition or to a responsive CSS/DOM treatment; repeated image paths are intentional reuse, not additional image files. Rows with no path remain visible as missing and are never silently substituted.',
   '',

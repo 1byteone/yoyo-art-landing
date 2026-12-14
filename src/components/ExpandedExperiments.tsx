@@ -12,7 +12,7 @@ import { useReducedMotion } from './useReducedMotion'
 
 const pattern = expandedAsset('media-generation-i16-')
 
-export function ExpandedExperiments() {
+export function ExpandedExperiments({ creative }: { creative: boolean }) {
   return (
     <section
       id="scene-experiments"
@@ -24,7 +24,7 @@ export function ExpandedExperiments() {
           <h2 id="scene-experiments-title">场景实验</h2>
           <p>切换场景的光线和季节，或拖动全景查看模块之间的关系。</p>
         </header>
-        <DayNight />
+        <DayNight creative={creative} />
         <div className="expansion-grid expansion-grid--split">
           <SeasonSwitcher />
           <PatternPreview />
@@ -41,7 +41,7 @@ export function ExpandedExperiments() {
   )
 }
 
-function DayNight() {
+function DayNight({ creative }: { creative: boolean }) {
   const [position, setPosition] = useState(50)
   const [pairIndex, setPairIndex] = useState(1)
   const [workshop, ...pairs] = dayNightScenes
@@ -67,6 +67,20 @@ function DayNight() {
           style={{ insetInlineStart: position + '%' }}
         />
       </div>
+      {creative && (
+        <div className="light-presets" role="group" aria-label="工坊光线预设">
+          {['白天', '昼夜各半', '夜晚'].map((label, i) => (
+            <button
+              type="button"
+              key={label}
+              aria-pressed={i * 50 === position}
+              onClick={() => setPosition(i * 50)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       <label className="day-night__control">
         <span>白天</span>
         <input

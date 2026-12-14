@@ -24,14 +24,37 @@ const mascotSheet = expandedAsset('media-generation-i10a-')
 const iconSheet = expandedAsset('media-generation-i12-')
 
 export function ExpandedVisuals({ view, onPreview, creative }: ExpandedVisualsProps) {
-  const openImage = (asset: ExpandedAsset, title: string, description: string, alt: string) =>
-    onPreview({
-      title,
-      description,
-      image: asset.path,
-      imageAlt: alt,
-      details: [{ label: '尺寸 / 格式', value: asset.dimensions + ' / ' + asset.format }],
-    })
+  const imageItem = (
+    asset: ExpandedAsset,
+    title: string,
+    description: string,
+    alt: string,
+  ): PreviewItem => ({
+    title,
+    description,
+    image: asset.path,
+    onPlinth: stickers.some((sticker) => sticker.asset === asset),
+    imageAlt: alt,
+    details: [{ label: '尺寸 / 格式', value: asset.dimensions + ' / ' + asset.format }],
+  })
+
+  function openImage(asset: ExpandedAsset, title: string, description: string, alt: string) {
+    const item = imageItem(asset, title, description, alt)
+    if (item.onPlinth)
+      item.group = stickers.map((sticker) =>
+        imageItem(
+          sticker.asset,
+          sticker.title + '贴纸',
+          'YOYO 机器人透明贴纸。',
+          sticker.title + '的 YOYO 机器人',
+        ),
+      )
+    if (view === 'mockups')
+      item.group = applications.map((app) =>
+        imageItem(app.asset, app.title, app.use, app.title + '应用效果'),
+      )
+    onPreview(item)
+  }
 
   const previewControl = (asset: ExpandedAsset, title: string, description: string, alt: string) =>
     creative && (
@@ -55,7 +78,9 @@ export function ExpandedVisuals({ view, onPreview, creative }: ExpandedVisualsPr
         <header className="shell-section-heading">
           <h1 id="expanded-visuals-title">{viewTitles[view]}</h1>
         </header>
-        {view === 'expanded-visuals' && <KeyVisualStage onPreview={onPreview} />}
+        {view === 'expanded-visuals' && (
+          <KeyVisualStage onPreview={onPreview} creative={creative} />
+        )}
 
         {view === 'mascot' && (
           <div className="expansion-grid expansion-grid--split">
