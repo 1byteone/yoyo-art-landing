@@ -1,54 +1,59 @@
-import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { siteAreas, type SiteArea } from '../data/site-navigation'
 
-const links = [
-  { href: '#style', label: '视觉基因' },
-  { href: '#composition', label: '空间构图' },
-  { href: '#applications', label: '行业方向' },
-  { href: '#experiments', label: '创意实验' },
-]
+const displayModes = [
+  { id: 'simple', label: '简洁', title: '管理简洁风' },
+  { id: 'creative', label: '创意', title: '艺术创意风' },
+] as const
 
-export function SiteNavigation() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const closeMenu = () => setMenuOpen(false)
+export type DisplayMode = (typeof displayModes)[number]['id']
 
+interface SiteNavigationProps {
+  area: SiteArea
+  mode: DisplayMode
+  onModeChange: (mode: DisplayMode) => void
+}
+
+export function SiteNavigation({ area, mode, onModeChange }: SiteNavigationProps) {
   return (
-    <header className="site-header">
-      <a className="wordmark" href="#top" aria-label="YOYO，返回首页" onClick={closeMenu}>
-        <span className="wordmark__symbol" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>
-          YOYO<span className="wordmark__period">.</span>
-        </span>
-      </a>
-      <button
-        className="icon-button site-header__menu-toggle"
-        type="button"
-        aria-label={menuOpen ? '关闭导航菜单' : '打开导航菜单'}
-        aria-expanded={menuOpen}
-        aria-controls="primary-navigation"
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        {menuOpen ? <X size={18} /> : <Menu size={18} />}
-      </button>
-      <nav
-        id="primary-navigation"
-        className={menuOpen ? 'site-nav is-open' : 'site-nav'}
-        aria-label="主导航"
-      >
-        {links.map((link) => (
-          <a key={link.href} href={link.href} onClick={closeMenu}>
-            {link.label}
-          </a>
-        ))}
-        <a className="site-nav__contact" href="#assets" onClick={closeMenu}>
-          浏览资产 <ArrowUpRight size={13} aria-hidden="true" />
+    <header className="shell-header">
+      <div className="shell-width shell-header__inner">
+        <a className="wordmark" href="#top" aria-label="YOYO，返回首页">
+          <span className="wordmark__symbol" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+          <span>
+            YOYO<span className="wordmark__period">.</span>
+          </span>
         </a>
-      </nav>
+        <nav className="shell-primary-nav" aria-label="主导航">
+          {siteAreas.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={area === link.id ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <div className="shell-mode" data-mode={mode} role="group" aria-label="展示风格">
+          {displayModes.map(({ id, label, title }) => (
+            <button
+              type="button"
+              key={id}
+              title={title}
+              aria-label={title}
+              aria-pressed={mode === id}
+              onClick={() => onModeChange(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
     </header>
   )
 }

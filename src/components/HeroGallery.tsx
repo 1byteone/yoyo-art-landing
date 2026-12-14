@@ -1,45 +1,47 @@
-import { ArrowDownRight, ArrowRight } from 'lucide-react'
-import type { PreviewItem } from './ArtworkPreview'
-import { HeroImageWall } from './HeroImageWall'
+import { ArrowRight } from 'lucide-react'
+import { expandedAsset } from '../data/expanded-assets'
+import { AssetImage } from './AssetImage'
 
-interface HeroGalleryProps {
-  onPreview: (item: PreviewItem) => void
-}
+const workshop = expandedAsset('media-generation-01-modular-build-workshop-')
 
-export function HeroGallery({ onPreview }: HeroGalleryProps) {
+export function HeroGallery() {
   return (
-    <section className="hero-brand" id="top" aria-labelledby="hero-title">
-      <div className="hero-brand__inner">
-        <div className="hero-brand__copy">
-          <span className="eyebrow">01 / ENTER THE YOYO WORLD</span>
-          <p className="hero-brand__english">BUILD YOUR OWN VISUAL WORLD.</p>
-          <h1 id="hero-title">
-            让数字界面，
-            <br />
-            <em>拥有自己的视觉世界。</em>
-          </h1>
-          <p className="hero-brand__description">
-            从模块化几何、空间构图到交互式视觉体验。YOYO
-            将插画资产、界面设计与前端工程融合，构建具有识别度的数字体验。
-          </p>
-          <div className="hero-brand__actions">
-            <a className="brand-button brand-button--dark" href="#style">
-              探索视觉系统 <ArrowDownRight size={16} aria-hidden="true" />
-            </a>
-            <a className="brand-button brand-button--plain" href="#experiments">
-              浏览创意实验 <ArrowRight size={15} aria-hidden="true" />
+    <section className="home-view" id="top" aria-labelledby="hero-title">
+      <div className="shell-width">
+        <div className="home-view__hero">
+          <div className="home-view__copy">
+            <h1 id="hero-title">
+              用模块搭建
+              <br />
+              <span>视觉世界。</span>
+            </h1>
+            <p>YOYO 是一套用于网页、界面与动效的等距插画系统。</p>
+            <a className="home-view__primary" href="#expanded-visuals">
+              浏览作品 <ArrowRight aria-hidden="true" />
             </a>
           </div>
-          <div className="hero-brand__notation" aria-label="视觉规范摘要">
-            <span>2.5D ISOMETRIC</span>
-            <span>MODULAR / 01—16</span>
+          <div className="home-view__artwork">
+            <AssetImage
+              asset={workshop}
+              alt="YOYO 模块化建造工坊，紫色起重机将柠檬绿方块吊装到等距平台上"
+              loading="eager"
+              fetchPriority="high"
+            />
           </div>
         </div>
+        <nav className="home-view__links" aria-label="探索 YOYO">
+          <a href="#experiments">
+            <strong>试试交互</strong>
+            <span>搭建场景、切换昼夜和编辑图层</span>
+            <ArrowRight aria-hidden="true" />
+          </a>
+          <a href="#assets">
+            <strong>查找素材</strong>
+            <span>搜索并下载插画、贴纸、图标或视频</span>
+            <ArrowRight aria-hidden="true" />
+          </a>
+        </nav>
       </div>
-      <HeroImageWall onPreview={onPreview} />
-      <span className="hero-brand__edge-note" aria-hidden="true">
-        ART DIRECTION / INTERACTIVE SYSTEMS
-      </span>
     </section>
   )
 }

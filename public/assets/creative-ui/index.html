@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#191127" />
+    <title>YOYO 创意 UI 装饰资产</title>
+    <link rel="stylesheet" href="./preview.css" />
+    <script src="./preview.js" type="module"></script>
+  </head>
+  <body>
+    <main>
+      <header class="page-head">
+        <div>
+          <a class="brand" href="/">YOYO<span>.</span></a>
+          <h1>创意 UI 装饰资产</h1>
+          <p>为作品展台、实验卡片与操作控件制作的透明图件。</p>
+        </div>
+        <a class="page-link" href="#assets">查看全部资产 ↓</a>
+      </header>
+
+      <section class="composition" aria-labelledby="composition-title">
+        <div class="composition-head">
+          <h2 id="composition-title">叠放预览</h2>
+          <label class="layer-switch"><input type="checkbox" checked /> 显示装饰层</label>
+        </div>
+        <div class="composition-grid">
+          <article class="example-card">
+            <div class="example-card__image">
+              <img
+                src="/assets/expanded/core/first-batch/media-generation-01-modular-build-workshop-0-39a45435-8c48-40c4-971d-ec63ec28b50e.webp"
+                alt="YOYO 等距工坊场景"
+                width="1536"
+                height="1024"
+              />
+              <i class="decor art-matte" aria-hidden="true"></i>
+              <i class="decor art-mount" aria-hidden="true"></i>
+            </div>
+            <div class="example-card__content">
+              <div>
+                <h3>模块工坊</h3>
+                <p>场景图 · 材质边框 · 叠层光效</p>
+              </div>
+              <button type="button" class="icon-button" data-open-dialog aria-label="查看模块工坊">
+                ↗
+              </button>
+            </div>
+            <i class="decor card-frame" aria-hidden="true"></i>
+            <i class="decor focus-sweep" aria-hidden="true"></i>
+          </article>
+
+          <section class="control-panel" aria-labelledby="control-title">
+            <div class="control-panel__head">
+              <span class="active-track">控件预览</span>
+              <img
+                class="decor material"
+                src="./system-material-stack.webp"
+                alt=""
+                width="72"
+                height="72"
+              />
+            </div>
+            <h3 id="control-title">表面与反馈</h3>
+            <label for="example-name">作品名称</label>
+            <div class="field">
+              <input id="example-name" value="模块工坊" />
+              <i class="decor focus-corner" aria-hidden="true"></i>
+            </div>
+            <div class="composition-actions">
+              <a
+                class="texture-button texture-button--primary"
+                href="./card-outer-frame.webp"
+                download
+                >下载框体</a
+              >
+              <button
+                class="texture-button texture-button--secondary"
+                type="button"
+                data-open-dialog
+              >
+                打开弹层
+              </button>
+            </div>
+            <div class="chart" aria-label="装饰图件按用途统计"></div>
+          </section>
+          <i class="decor junction" aria-hidden="true"></i>
+        </div>
+      </section>
+
+      <section class="library" id="assets" aria-labelledby="library-title">
+        <header class="library-head">
+          <h2 id="library-title">独立资产</h2>
+          <p id="asset-count" role="status"></p>
+        </header>
+        <ul class="asset-grid" id="asset-grid"></ul>
+      </section>
+    </main>
+
+    <dialog class="example-dialog" aria-labelledby="dialog-title">
+      <form method="dialog">
+        <h2 id="dialog-title">模块工坊</h2>
+        <button type="submit" class="icon-button" aria-label="关闭">×</button>
+      </form>
+      <p>铰链盖与图标底座作为弹层的装饰，文字和关闭按钮保留真实交互。</p>
+      <i class="decor dialog-crown" aria-hidden="true"></i>
+    </dialog>
+  </body>
+</html>

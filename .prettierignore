@@ -3,3 +3,4 @@ dist/
 playwright-report/
 test-results/
 artifacts/
+public/versions/classic/assets/

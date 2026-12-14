@@ -1,0 +1,176 @@
+.shell-view-bar[data-mode='creative'][data-experiment] .shell-context {
+  gap: 0.35rem 0.75rem;
+  padding-block: 0.32rem;
+}
+
+.shell-view-bar[data-mode='creative'][data-experiment] .shell-context a {
+  padding-inline: 0.4rem 0.7rem;
+  border: thin solid var(--yoyo-rule);
+  border-radius: var(--craft-control-radius);
+  background: var(--paper);
+}
+
+.shell-view-bar[data-mode='creative'][data-experiment] .shell-context a:is(:hover, :focus-visible) {
+  border-color: var(--purple);
+  color: var(--ink);
+}
+
+.shell-view-bar[data-mode='creative'][data-experiment] .shell-context a svg {
+  inline-size: 1.45rem;
+  block-size: 1.45rem;
+  padding: 0.24rem;
+  background: var(--ornament-icon) center / contain no-repeat;
+  color: var(--paper);
+}
+
+.shell-view-bar[data-mode='creative'][data-experiment] .shell-context [aria-current] {
+  padding-inline-start: 0.75rem;
+  border-inline-start: thin solid var(--yoyo-rule);
+  color: var(--muted);
+}
+
+.shell-main[data-mode='creative'][data-experiment] {
+  --experiment-panel: color-mix(in srgb, var(--paper) 96%, var(--purple));
+  --experiment-selection: var(--yoyo-tint);
+}
+
+.shell-main[data-mode='creative'][data-experiment]
+  :is(
+    .composition-workbench,
+    .application-preview,
+    .poster-stage,
+    .module-board,
+    .visual-dna__sample,
+    .workflow-board
+  ) {
+  border-color: var(--yoyo-rule);
+  border-radius: var(--craft-radius);
+  box-shadow: 0 0.45rem 1.4rem color-mix(in srgb, var(--craft-deep) 11%, transparent);
+}
+
+.shell-main[data-mode='creative'][data-experiment]
+  :is(
+    .composition-controls,
+    .exploration-panel,
+    .day-night,
+    .panorama,
+    :where(#sprite-experiment)
+  ) {
+  padding: var(--craft-gap);
+  border: thin solid var(--yoyo-rule);
+  border-radius: var(--craft-radius);
+  background: var(--experiment-panel);
+}
+
+.shell-main[data-mode='creative'][data-experiment] .composition-controls {
+  border: 0;
+  border-inline-start: thin solid var(--yoyo-rule);
+  border-radius: 0;
+}
+
+.shell-main[data-mode='creative'][data-experiment] .day-night {
+  background: var(--craft-deep);
+}
+
+.shell-main[data-mode='creative'][data-experiment]
+  :is(
+    .composition-layer__copy strong,
+    .workflow-step > strong,
+    .visual-dna__principle strong,
+    .industry-tab strong
+  ) {
+  font-size: var(--body-font-size);
+}
+
+.shell-main[data-mode='creative'][data-experiment]
+  :is(
+    .comparison-switch button,
+    .expansion-segments button,
+    .expansion-chip,
+    .composition-controls__foreground button,
+    .composition-workbench__scene-controls button,
+    .poster-stage__selector button,
+    .module-palette button,
+    .motion-poster__copy button
+  ) {
+  min-block-size: var(--craft-control-size);
+  border-radius: var(--craft-control-radius);
+}
+
+.shell-main[data-mode='creative'][data-experiment]
+  :is(
+    .comparison-switch button,
+    .composition-controls__foreground button,
+    .composition-workbench__scene-controls button,
+    .module-palette button
+  ) {
+  min-inline-size: var(--craft-control-size);
+  font-size: var(--body-font-size);
+}
+
+.shell-main[data-mode='creative'][data-experiment]
+  :is(.comparison-switch, .composition-workbench__scene-controls) {
+  gap: 0.35rem;
+}
+
+.shell-main[data-mode='creative'][data-experiment]
+  :is(
+    .visual-dna__principle,
+    .workflow-step,
+    .industry-tab,
+    .composition-controls__foreground button,
+    .comparison-switch button,
+    .expansion-segments button,
+    .poster-stage__selector button,
+    .module-palette button
+  ):is([aria-pressed='true'], [aria-selected='true']) {
+  border-color: var(--purple);
+  background: var(--experiment-selection);
+  color: var(--purple-deep);
+  box-shadow: inset 0 -2px var(--purple);
+}
+
+.shell-main[data-mode='creative'][data-experiment] .composition-layer[aria-pressed='true'] {
+  background: var(--experiment-selection);
+}
+
+.shell-main[data-mode='creative'][data-experiment]
+  :is(.visual-dna__principle, .workflow-step, .industry-tab):focus-visible {
+  outline-offset: -0.2rem;
+}
+
+.shell-main[data-mode='creative'][data-experiment]
+  .composition-layer.is-visible
+  .composition-layer__check {
+  border-color: var(--purple-deep);
+  border-radius: 0.22rem;
+  background: var(--purple-deep);
+  color: var(--paper);
+}
+
+.shell-main[data-mode='creative'][data-experiment] .day-night__control input {
+  accent-color: var(--craft-accent);
+}
+
+.shell-main[data-mode='creative'][data-experiment]
+  :is(.day-night__comparison, .visual-dna__sample-image, .workflow-board__image) {
+  position: relative;
+}
+
+.shell-main[data-mode='creative'][data-experiment]
+  :is(.day-night__comparison, .visual-dna__sample-image, .workflow-board__image)::after {
+  position: absolute;
+  inset: 0.28rem;
+  border: 0 solid transparent;
+  border-image: var(--ornament-matte) 86 104 / 0.55rem stretch;
+  opacity: 0.6;
+  content: '';
+  pointer-events: none;
+}
+
+@media (max-width: 47.99rem) {
+  .shell-main[data-mode='creative'][data-experiment] .composition-controls {
+    border-block-start: thin solid var(--yoyo-rule);
+    border-inline-start: 0;
+  }
+}

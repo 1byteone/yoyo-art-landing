@@ -1,0 +1,182 @@
+{
+  "collection": "YOYO Creative UI",
+  "version": 1,
+  "assets": [
+    {
+      "id": "card-outer-frame",
+      "name": "卡片外框",
+      "direction": "01 卡片与表面",
+      "group": "surface",
+      "tone": "dark",
+      "file": "card-outer-frame.webp",
+      "width": 1280,
+      "height": 753,
+      "bytes": 36258
+    },
+    {
+      "id": "card-inner-frame",
+      "name": "卡片内框",
+      "direction": "01 卡片与表面",
+      "group": "surface",
+      "tone": "dark",
+      "file": "card-inner-frame.webp",
+      "width": 1120,
+      "height": 660,
+      "bytes": 32490
+    },
+    {
+      "id": "image-edgemount",
+      "name": "图片定位角扣",
+      "direction": "01 卡片与表面",
+      "group": "surface",
+      "tone": "light",
+      "file": "image-edgemount.webp",
+      "width": 320,
+      "height": 277,
+      "bytes": 8976
+    },
+    {
+      "id": "nav-active-rail",
+      "name": "导航选中轨",
+      "direction": "02 导航",
+      "group": "control",
+      "tone": "dark",
+      "file": "nav-active-rail.webp",
+      "width": 480,
+      "height": 22,
+      "bytes": 4082
+    },
+    {
+      "id": "layout-junction",
+      "name": "网格拼接节点",
+      "direction": "03 空间与布局",
+      "group": "detail",
+      "tone": "dark",
+      "file": "layout-junction.webp",
+      "width": 320,
+      "height": 189,
+      "bytes": 6986
+    },
+    {
+      "id": "effect-focus-sweep",
+      "name": "交互扫光",
+      "direction": "04 动效",
+      "group": "detail",
+      "tone": "dark",
+      "file": "effect-focus-sweep.webp",
+      "width": 1056,
+      "height": 592,
+      "bytes": 83642
+    },
+    {
+      "id": "chart-track-endcap",
+      "name": "图表轨道端盖",
+      "direction": "05 数据可视化",
+      "group": "control",
+      "tone": "dark",
+      "file": "chart-track-endcap.webp",
+      "width": 320,
+      "height": 104,
+      "bytes": 7158
+    },
+    {
+      "id": "form-focus-corner",
+      "name": "输入焦点角饰",
+      "direction": "06 表单",
+      "group": "control",
+      "tone": "dark",
+      "file": "form-focus-corner.webp",
+      "width": 300,
+      "height": 283,
+      "bytes": 8714
+    },
+    {
+      "id": "button-primary-inlay",
+      "name": "主按钮饰边",
+      "direction": "07 按钮和控件",
+      "group": "control",
+      "tone": "lime",
+      "file": "button-primary-inlay.webp",
+      "width": 832,
+      "height": 153,
+      "bytes": 12952
+    },
+    {
+      "id": "button-secondary-keyline",
+      "name": "次按钮饰边",
+      "direction": "07 按钮和控件",
+      "group": "control",
+      "tone": "dark",
+      "file": "button-secondary-keyline.webp",
+      "width": 768,
+      "height": 117,
+      "bytes": 12652
+    },
+    {
+      "id": "icon-plinth",
+      "name": "图标底座",
+      "direction": "07 按钮和控件",
+      "group": "control",
+      "tone": "dark",
+      "file": "icon-plinth.webp",
+      "width": 320,
+      "height": 316,
+      "bytes": 10182
+    },
+    {
+      "id": "type-section-rule",
+      "name": "标题下划饰条",
+      "direction": "08 排版",
+      "group": "detail",
+      "tone": "dark",
+      "file": "type-section-rule.webp",
+      "width": 560,
+      "height": 43,
+      "bytes": 3508
+    },
+    {
+      "id": "surface-ambient-mesh",
+      "name": "空间背景光网",
+      "direction": "09 背景",
+      "group": "surface",
+      "tone": "dark",
+      "file": "surface-ambient-mesh.webp",
+      "width": 1088,
+      "height": 725,
+      "bytes": 65586
+    },
+    {
+      "id": "overlay-dialog-crown",
+      "name": "弹层铰链饰盖",
+      "direction": "10 弹层",
+      "group": "surface",
+      "tone": "dark",
+      "file": "overlay-dialog-crown.webp",
+      "width": 480,
+      "height": 110,
+      "bytes": 8058
+    },
+    {
+      "id": "depth-levitation-shadow",
+      "name": "悬浮接触阴影",
+      "direction": "11 空间与深度",
+      "group": "surface",
+      "tone": "light",
+      "file": "depth-levitation-shadow.webp",
+      "width": 900,
+      "height": 203,
+      "bytes": 26874
+    },
+    {
+      "id": "system-material-stack",
+      "name": "材质样片",
+      "direction": "12 设计系统",
+      "group": "detail",
+      "tone": "dark",
+      "file": "system-material-stack.webp",
+      "width": 440,
+      "height": 386,
+      "bytes": 21868
+    }
+  ]
+}

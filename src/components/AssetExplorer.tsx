@@ -1,16 +1,18 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { auxiliaryAssetSummary, auxiliaryAssets } from '../data/assets'
+import { auxiliaryAssets } from '../data/assets'
 import type { AssetStatus } from '../data/assets'
 import { yoyoAssets } from '../data/yoyo-assets'
+import { expandedAssets, originalWorkflowVideo } from '../data/expanded-assets'
+import { spriteFrames } from '../data/expansion-content'
 import type { PreviewItem } from './ArtworkPreview'
 
-type Scope = 'all' | 'primary' | 'auxiliary'
+type Scope = 'all' | 'primary' | 'auxiliary' | 'expanded'
 
 interface AssetRecord {
   id: string
   name: string
-  scope: 'primary' | 'auxiliary'
+  scope: 'primary' | 'auxiliary' | 'expanded'
   group: string
   path: string | null
   dimensions: string
@@ -21,6 +23,8 @@ interface AssetRecord {
   status: AssetStatus
   bytes?: number
   description: string
+  kind?: 'image' | 'video' | 'vector'
+  poster?: string
 }
 
 interface AssetExplorerProps {
@@ -61,11 +65,32 @@ const auxiliaryRecords: AssetRecord[] = auxiliaryAssets.map((asset) => ({
     : '当前项目中未找到该项独立素材；不使用相近图片代替。',
 }))
 
-const assetRecords = [...primaryRecords, ...auxiliaryRecords]
+const expandedRecords: AssetRecord[] = expandedAssets.map((asset) => ({
+  id: asset.id,
+  name: asset.name,
+  scope: 'expanded',
+  group: asset.group,
+  path: asset.path,
+  dimensions: asset.dimensions,
+  format: asset.format,
+  transparency: asset.transparency,
+  source: asset.source,
+  usage: asset.group + ' / ' + asset.pack,
+  status: asset.source.endsWith('/' + originalWorkflowVideo) ? 'Rejected' : 'Integrated',
+  bytes: asset.bytes,
+  description: asset.source.endsWith('/' + originalWorkflowVideo)
+    ? '原始 V-04 的结尾变暗。动态区使用修正后的循环版。'
+    : '来自 ' + asset.pack + ' 素材包。',
+  kind: asset.kind,
+  poster: asset.poster,
+}))
+
+const assetRecords = [...primaryRecords, ...auxiliaryRecords, ...expandedRecords]
 const scopes: Array<{ id: Scope; label: string }> = [
   { id: 'all', label: '全部资产' },
   { id: 'primary', label: '16 张主图' },
   { id: 'auxiliary', label: '49 项辅助' },
+  { id: 'expanded', label: expandedRecords.length + ' 项新增' },
 ]
 const statusLabels: AssetStatus[] = [
   'Available',
@@ -131,12 +156,18 @@ export function AssetExplorer({ onPreview }: AssetExplorerProps) {
   }
 
   const openAsset = (asset: AssetRecord) => {
+    const archiveOnly = asset.kind === 'video' && asset.status === 'Rejected'
     onPreview({
       title: asset.name,
       description: asset.description,
-      image: asset.path,
-      imageAlt: asset.path ? asset.name : '',
+      image: archiveOnly ? (asset.poster ?? null) : asset.path,
+      imageAlt: asset.path ? asset.group + '素材 ' + asset.name : '',
       label: asset.id + ' / ' + statusLabel(asset.status),
+      video: asset.kind === 'video' && !archiveOnly,
+      poster: asset.poster,
+      downloadPath: asset.path ?? undefined,
+      motionFallback: asset.format === 'GIF' ? spriteFrames[0].path : undefined,
+      downloadName: asset.path?.split('/').pop(),
       details: [
         { label: '资产类别', value: asset.scope === 'primary' ? '主视觉' : asset.group },
         { label: '路径 / 来源', value: asset.path ?? asset.source },
@@ -144,6 +175,7 @@ export function AssetExplorer({ onPreview }: AssetExplorerProps) {
         { label: '透明通道', value: asset.transparency },
         { label: '用途 / 图层', value: asset.usage },
         { label: '接入状态', value: statusLabel(asset.status) },
+        { label: '来源分组', value: asset.source },
         ...(asset.bytes
           ? [{ label: '文件大小', value: Math.round(asset.bytes / 1024) + ' KB' }]
           : []),
@@ -160,53 +192,12 @@ export function AssetExplorer({ onPreview }: AssetExplorerProps) {
   return (
     <section className="asset-explorer" id="assets" aria-labelledby="asset-explorer-title">
       <div className="asset-explorer__inner">
-        <div className="section-intro asset-explorer__intro">
-          <span className="eyebrow">05 / VISUAL ASSET EXPLORER</span>
-          <div className="section-intro__row">
-            <h2 id="asset-explorer-title">
-              每一项素材，
-              <br />
-              <em>都有来源与状态。</em>
-            </h2>
-            <p>
-              主图和辅助资产共用可检索目录。路径、尺寸、透明度与接入状态基于当前项目文件核对；不存在的资源会明确显示为缺失。
-            </p>
-          </div>
-        </div>
-
-        <div className="asset-explorer__summary" aria-label="资产数量摘要">
-          <div>
-            <strong>{yoyoAssets.length}</strong>
-            <span>PRIMARY ILLUSTRATIONS</span>
-          </div>
-          <div>
-            <strong>{auxiliaryAssets.length}</strong>
-            <span>AUXILIARY ENTRIES</span>
-          </div>
-          <div>
-            <strong>{auxiliaryAssetSummary.Missing}</strong>
-            <span>MISSING AUXILIARY</span>
-          </div>
-          <div>
-            <strong>{auxiliaryAssetSummary.Integrated}</strong>
-            <span>INTEGRATED AUXILIARY</span>
-          </div>
-        </div>
+        <header className="shell-section-heading">
+          <h1 id="asset-explorer-title">资产库</h1>
+          <p>搜索素材，打开详情查看规格或下载原文件。</p>
+        </header>
 
         <div className="asset-explorer__toolbar" data-reveal>
-          <div className="asset-scope" role="group" aria-label="选择资产范围">
-            {scopes.map((item) => (
-              <button
-                type="button"
-                key={item.id}
-                aria-pressed={scope === item.id}
-                className={scope === item.id ? 'is-active' : ''}
-                onClick={() => changeScope(item.id)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
           <label className="asset-search">
             <Search size={16} aria-hidden="true" />
             <span className="sr-only">搜索资产名称、ID、路径或用途</span>
@@ -220,6 +211,19 @@ export function AssetExplorer({ onPreview }: AssetExplorerProps) {
               }}
             />
           </label>
+          <div className="asset-scope" role="group" aria-label="选择资产范围">
+            {scopes.map((item) => (
+              <button
+                type="button"
+                key={item.id}
+                aria-pressed={scope === item.id}
+                className={scope === item.id ? 'is-active' : ''}
+                onClick={() => changeScope(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
           <label className="asset-select">
             <span>类别</span>
             <select
@@ -258,7 +262,6 @@ export function AssetExplorer({ onPreview }: AssetExplorerProps) {
 
         <div className="asset-explorer__results" aria-live="polite">
           <span>{filtered.length} 项匹配</span>
-          <span>文件总量 19 个独立资源文件（不含源联系表）</span>
         </div>
         {visibleRecords.length ? (
           <div className="asset-grid" data-testid="asset-grid">
@@ -276,20 +279,31 @@ export function AssetExplorer({ onPreview }: AssetExplorerProps) {
                   }
                 >
                   {asset.path ? (
-                    <img src={asset.path} alt="" loading="lazy" />
+                    asset.poster ? (
+                      <img src={asset.poster} alt="" loading="lazy" />
+                    ) : asset.kind === 'video' ? (
+                      <span className="asset-entry__video">视频 · {asset.format}</span>
+                    ) : (
+                      <img
+                        src={asset.format === 'GIF' ? spriteFrames[0].path : asset.path}
+                        alt=""
+                        loading="lazy"
+                      />
+                    )
                   ) : (
-                    <span>NO FILE</span>
+                    <span>无文件</span>
                   )}
-                  <span className="asset-entry__id">{asset.id}</span>
                 </span>
                 <span className="asset-entry__meta">
                   <strong>{asset.name}</strong>
                   <span>
                     {asset.group} · {asset.dimensions}
                   </span>
-                  <span className="asset-status" data-status={asset.status}>
-                    {statusLabel(asset.status)}
-                  </span>
+                  {asset.status !== 'Integrated' && (
+                    <span className="asset-status" data-status={asset.status}>
+                      {statusLabel(asset.status)}
+                    </span>
+                  )}
                 </span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </button>
@@ -301,7 +315,7 @@ export function AssetExplorer({ onPreview }: AssetExplorerProps) {
 
         <div className="asset-pagination">
           <span>
-            PAGE {String(page + 1).padStart(2, '0')} / {String(pageCount).padStart(2, '0')}
+            第 {page + 1} / {pageCount} 页
           </span>
           <div>
             <button

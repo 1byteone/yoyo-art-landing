@@ -1,41 +1,95 @@
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+import {
+  ArrowRight,
+  Film,
+  PanelsTopLeft,
+  Search,
+  Shapes,
+  Workflow,
+  type LucideIcon,
+} from 'lucide-react'
+import { expandedAsset, type ExpandedAsset } from '../data/expanded-assets'
+import { dayNightScenes } from '../data/expansion-content'
 import { experimentDirectory } from '../data/landing-content'
+import { AssetImage } from './AssetImage'
 
-export function ExperimentsIndex() {
+const sectionIcons: Partial<Record<(typeof experimentDirectory)[number]['href'], LucideIcon>> = {
+  '#style': Shapes,
+  '#applications': PanelsTopLeft,
+  '#motion-poster': Film,
+  '#workflow-scene': Workflow,
+}
+
+const previews: Partial<
+  Record<
+    (typeof experimentDirectory)[number]['href'],
+    {
+      kind: 'scene' | 'comparison' | 'module'
+      assets: ExpandedAsset[]
+    }
+  >
+> = {
+  '#composition': { kind: 'scene', assets: [expandedAsset('media-generation-09-visual-design-')] },
+  '#scene-experiments': {
+    kind: 'comparison',
+    assets: [dayNightScenes[0].day, dayNightScenes[0].night],
+  },
+  '#modular-playground': { kind: 'module', assets: [expandedAsset('02-cube-building.png')] },
+}
+
+export function ExperimentsIndex({
+  creative,
+  onOpenCommands,
+}: {
+  creative: boolean
+  onOpenCommands: () => void
+}) {
   return (
-    <section className="experiments-index" id="experiments" aria-labelledby="experiments-title">
-      <div className="experiments-index__inner">
-        <div className="section-intro experiments-index__intro">
-          <span className="eyebrow">05 / CREATIVE EXPERIMENTS</span>
-          <div className="section-intro__row">
-            <h2 id="experiments-title">
-              让视觉资产，
-              <br />
-              <em>真正参与产品体验。</em>
-            </h2>
-            <p>
-              六个可操作的实验，把构图、资产和交互状态放进真实浏览器体验。每项都可独立进入，不是静态示意卡片。
-            </p>
-          </div>
+    <section
+      className="shell-width lab-directory"
+      id="experiments"
+      aria-labelledby="experiments-title"
+    >
+      <header className="shell-section-heading lab-directory__heading">
+        <h1 id="experiments-title">实验</h1>
+        <div className="lab-directory__actions">
+          <a className="craft-control" href="#interface-system">
+            界面系统 <ArrowRight aria-hidden="true" />
+          </a>
+          <button className="craft-control" type="button" onClick={onOpenCommands}>
+            <Search aria-hidden="true" /> 快速跳转
+          </button>
         </div>
-        <nav className="experiment-index-list" aria-label="创意实验目录" data-reveal>
-          {experimentDirectory.map((experiment) => (
-            <a className="experiment-index-row" href={experiment.href} key={experiment.id}>
-              <span className="experiment-index-row__number">{experiment.number}</span>
-              <span className="experiment-index-row__title">
-                <strong>{experiment.title}</strong>
-                <small>{experiment.label}</small>
-              </span>
-              <span className="experiment-index-row__description">{experiment.description}</span>
-              <span className="experiment-index-row__status">{experiment.status}</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
+      </header>
+      <nav className="lab-directory__links" aria-label="实验目录">
+        {experimentDirectory.map((experiment) => {
+          const preview = creative ? previews[experiment.href] : undefined
+          const SectionIcon = creative ? sectionIcons[experiment.href] : undefined
+          return (
+            <a href={experiment.href} key={experiment.href} data-preview={preview?.kind}>
+              {preview && (
+                <span className="lab-directory__preview" aria-hidden="true">
+                  {preview.assets.map((asset) => (
+                    <AssetImage
+                      key={asset.id}
+                      asset={asset}
+                      alt=""
+                      loading={preview.kind === 'scene' ? 'eager' : 'lazy'}
+                    />
+                  ))}
+                </span>
+              )}
+              {SectionIcon && (
+                <span className="lab-directory__section-icon" aria-hidden="true">
+                  <SectionIcon />
+                </span>
+              )}
+              <strong>{experiment.label}</strong>
+              <span className="lab-directory__description">{experiment.description}</span>
+              <ArrowRight aria-hidden="true" />
             </a>
-          ))}
-        </nav>
-        <a className="experiments-index__continue" href="#gallery">
-          Enter the showcase <ArrowDownRight size={16} aria-hidden="true" />
-        </a>
-      </div>
+          )
+        })}
+      </nav>
     </section>
   )
 }

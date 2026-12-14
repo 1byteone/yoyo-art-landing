@@ -38,6 +38,16 @@ const [{ yoyoAssets }, { auxiliaryAssets }] = await Promise.all([
   loadTypeScriptData('src/data/yoyo-assets.ts'),
   loadTypeScriptData('src/data/assets.ts'),
 ])
+const expandedAssets = JSON.parse(
+  await readFile(path.join(root, 'src/data/expanded-assets.json'), 'utf8'),
+)
+const expandedPosters = new Set(
+  expandedAssets.flatMap((asset) => (asset.poster ? [asset.poster] : [])),
+)
+const expandedVideoCount = expandedAssets.filter((asset) => asset.kind === 'video').length
+if (expandedPosters.size !== expandedVideoCount) {
+  throw new Error('Each expanded video must have its own poster.')
+}
 
 if (yoyoAssets.length !== 16 || auxiliaryAssets.length !== 49) {
   throw new Error('Expected 16 primary illustrations and 49 auxiliary entries.')
@@ -52,11 +62,13 @@ for (const asset of auxiliaryAssets) {
   statusCounts[asset.status] += 1
 }
 
-const uniqueImagePaths = new Set([
+const uniqueAssetPaths = new Set([
   ...yoyoAssets.map((asset) => asset.path),
   ...auxiliaryAssets
     .flatMap((asset) => asset.paths)
     .filter((assetPath) => assetPath.startsWith('/')),
+  ...expandedAssets.map((asset) => asset.path),
+  ...expandedPosters,
 ])
 
 const primaryRows = await Promise.all(
@@ -122,6 +134,33 @@ const auxiliaryRows = await Promise.all(
   }),
 )
 
+const expandedRows = await Promise.all(
+  expandedAssets.map(async (asset) => {
+    const filePath = path.join(root, 'public', asset.path.slice(1))
+    const fileStats = await stat(filePath)
+    if (!fileStats.isFile() || !fileStats.size || fileStats.size !== asset.bytes) {
+      throw new Error('Expanded asset size mismatch on ' + asset.path)
+    }
+    if (asset.poster) {
+      const posterStats = await stat(path.join(root, 'public', asset.poster.slice(1)))
+      if (!posterStats.isFile() || !posterStats.size)
+        throw new Error('Invalid poster: ' + asset.poster)
+    }
+    return [
+      asset.id,
+      asset.name,
+      asset.pack,
+      asset.group,
+      asset.kind,
+      asset.format,
+      asset.dimensions,
+      asset.path,
+      formatBytes(fileStats.size),
+      asset.poster,
+    ]
+  }),
+)
+
 const mainHeader =
   '| ID | Name | Original file | Dimensions | Format | Size | Alpha | Category | Verified content | Recommended usage | object-fit | Crop safe |'
 const mainDivider = '| --- | --- | --- | ---: | --- | ---: | --- | --- | --- | --- | --- | --- |'
@@ -132,7 +171,7 @@ const auxiliaryDivider = '| --- | --- | --- | --- | ---: | --- | --- | --- | ---
 const document = [
   '# Asset Inventory',
   '',
-  'Generated from src/data/yoyo-assets.ts and src/data/assets.ts by node scripts/generate-asset-inventory.mjs on ' +
+  'Generated from src/data/yoyo-assets.ts, src/data/assets.ts and src/data/expanded-assets.json by node scripts/generate-asset-inventory.mjs on ' +
     generatedOn +
     '. File existence and byte sizes are checked against the current workspace on every generation.',
   '',
@@ -142,16 +181,19 @@ const document = [
   '| --- | ---: |',
   '| Primary illustrations | ' + yoyoAssets.length + ' |',
   '| Auxiliary entries | ' + auxiliaryAssets.length + ' |',
-  '| Unique image files referenced by these inventories | ' + uniqueImagePaths.size + ' |',
+  '| Expanded pack assets | ' + expandedAssets.length + ' |',
+  '| Expanded pack videos | ' + expandedVideoCount + ' |',
+  '| Derived video posters | ' + expandedPosters.size + ' |',
+  '| Unique asset files referenced by these inventories | ' + uniqueAssetPaths.size + ' |',
   ...statuses.map(
     (status) => '| Auxiliary status: ' + status + ' | ' + statusCounts[status] + ' |',
   ),
   '',
-  'The 16 gallery images are 384 × 256 WebP crops from the user-provided 1536 × 1024 contact sheet. They are not 16 independent high-resolution source files. Transparent foreground variants are separate source files and are not part of the 16-scene gallery count.',
+  'The 16 gallery images are 384 × 256 WebP crops from the original contact sheet. The expanded pack adds independent high-resolution scenes, transparent modules, icons, stickers, mockups, experiments and videos under public/assets/expanded/.',
   '',
   '## Contact Sheet',
   '',
-  'The supplied 4 × 4 scene contact sheet remains unchanged at [`artifacts/asset-source/gallery-contact-sheet.png`](../artifacts/asset-source/gallery-contact-sheet.png). The scene mapping below was checked against the visible content in that sheet and the crop files.',
+  'The original expanded 4 × 4 scene contact sheet is included at [`public/assets/expanded/core/yoyo-16-scenes-contact-sheet.jpg`](../public/assets/expanded/core/yoyo-16-scenes-contact-sheet.jpg). The 16 lightweight gallery crops remain available for the marquee and card grids.',
   '',
   '## Primary Illustrations',
   '',
@@ -167,6 +209,14 @@ const document = [
   auxiliaryDivider,
   ...auxiliaryRows.map((row) => '| ' + row.map(escapeTable).join(' | ') + ' |'),
   '',
+  '## Expanded Asset Packs',
+  '',
+  'The supplied ZIP files are extracted into `public/assets/expanded/` with their tier and source folders preserved. Media records below are generated from `src/data/expanded-assets.json`; path existence and byte sizes are checked on every generation.',
+  '',
+  '| ID | Name | Pack | Category | Type | Format | Dimensions | Original path | Size | Poster |',
+  '| --- | --- | --- | --- | --- | --- | ---: | --- | ---: | --- |',
+  ...expandedRows.map((row) => '| ' + row.map(escapeTable).join(' | ') + ' |'),
+  '',
 ].join('\n')
 
 const outputPath = path.join(root, 'docs', 'ASSET_INVENTORY.md')
@@ -178,5 +228,7 @@ console.log(
     yoyoAssets.length +
     ' primary, ' +
     auxiliaryAssets.length +
-    ' auxiliary).',
+    ' auxiliary, ' +
+    expandedAssets.length +
+    ' expanded assets).',
 )

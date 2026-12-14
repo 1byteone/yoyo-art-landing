@@ -1,5 +1,6 @@
-import { ArrowUpRight, X } from 'lucide-react'
+import { ArrowUpRight, Download, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
+import { useReducedMotion } from './useReducedMotion'
 
 export interface PreviewItem {
   title: string
@@ -8,6 +9,11 @@ export interface PreviewItem {
   imageAlt: string
   label?: string
   details?: Array<{ label: string; value: string }>
+  video?: boolean
+  poster?: string
+  downloadPath?: string
+  motionFallback?: string
+  downloadName?: string
 }
 
 interface ArtworkPreviewProps {
@@ -17,6 +23,7 @@ interface ArtworkPreviewProps {
 
 export function ArtworkPreview({ item, onClose }: ArtworkPreviewProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const reducedMotion = useReducedMotion()
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -51,7 +58,25 @@ export function ArtworkPreview({ item, onClose }: ArtworkPreviewProps) {
             }
           >
             {item.image ? (
-              <img src={item.image} alt={item.imageAlt} width="384" height="256" />
+              item.video ? (
+                <video
+                  src={item.image}
+                  poster={item.poster}
+                  controls
+                  muted
+                  loop
+                  preload="none"
+                  playsInline
+                  aria-label={item.title}
+                />
+              ) : (
+                <img
+                  src={reducedMotion && item.motionFallback ? item.motionFallback : item.image}
+                  alt={item.imageAlt}
+                  width="384"
+                  height="256"
+                />
+              )
             ) : (
               <span>主视觉素材待补</span>
             )}
@@ -70,9 +95,20 @@ export function ArtworkPreview({ item, onClose }: ArtworkPreviewProps) {
                 ))}
               </dl>
             )}
-            <a href="#applications" onClick={onClose}>
-              查看应用方向 <ArrowUpRight size={15} />
-            </a>
+            {item.image && (
+              <a
+                className="artwork-dialog__download"
+                href={item.downloadPath ?? item.image}
+                download={item.downloadName ?? true}
+              >
+                <Download size={15} aria-hidden="true" /> 下载原始文件
+              </a>
+            )}
+            {!item.image && (
+              <a href="#applications" onClick={onClose}>
+                查看应用方向 <ArrowUpRight size={15} />
+              </a>
+            )}
           </div>
         </div>
       )}

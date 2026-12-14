@@ -1,28 +1,24 @@
 import { Pause, Play } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { yoyoAssets } from '../data/yoyo-assets'
-
-const posterAssets = [yoyoAssets[8], yoyoAssets[10], yoyoAssets[15], yoyoAssets[1]]
+import { useRef, useState } from 'react'
+import { motionPosterVideos } from '../data/expansion-content'
+import { useReducedMotion } from './useReducedMotion'
+import { useVideoPlayback } from './useVideoPlayback'
 
 export function MotionPoster() {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [playing, setPlaying] = useState(false)
-  const [reducedMotion, setReducedMotion] = useState(false)
-  const activeAsset = posterAssets[activeIndex]
-
-  useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const syncPreference = () => {
-      setReducedMotion(preference.matches)
-      if (preference.matches) setPlaying(false)
-    }
-    syncPreference()
-    preference.addEventListener('change', syncPreference)
-    return () => preference.removeEventListener('change', syncPreference)
-  }, [])
+  const activeAsset = motionPosterVideos[activeIndex]
+  const reducedMotion = useReducedMotion()
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const playback = useVideoPlayback(videoRef, activeAsset.asset.path, reducedMotion)
+  const { playing } = playback
 
   return (
-    <section className="motion-poster" id="motion-poster" aria-labelledby="motion-poster-title">
+    <section
+      className="motion-poster"
+      id="motion-poster"
+      aria-labelledby="motion-poster-title"
+      onPointerLeave={playback.pause}
+    >
       <div className="motion-poster__inner">
         <div className="motion-poster__copy">
           <span className="eyebrow">EXPERIMENT 04 / MOTION POSTER</span>
@@ -40,7 +36,7 @@ export function MotionPoster() {
             }
             aria-pressed={playing}
             disabled={reducedMotion}
-            onClick={() => setPlaying((current) => !current)}
+            onClick={playback.toggle}
           >
             {playing ? (
               <Pause size={16} aria-hidden="true" />
@@ -49,6 +45,8 @@ export function MotionPoster() {
             )}
             {reducedMotion ? '动效已关闭' : playing ? '暂停海报' : '播放海报'}
           </button>
+          {activeAsset.note && <p>{activeAsset.note}</p>}
+          {playback.error && <p role="status">播放失败，请重试。</p>}
         </div>
         <div
           className={playing ? 'poster-stage is-playing' : 'poster-stage'}
@@ -57,22 +55,27 @@ export function MotionPoster() {
           data-reveal
         >
           <div className="poster-stage__frame">
-            <img
-              src={activeAsset.path}
-              alt={activeAsset.content}
-              width={activeAsset.width}
-              height={activeAsset.height}
+            <video
+              key={activeAsset.id}
+              ref={videoRef}
+              {...playback.videoEvents}
+              poster={activeAsset.asset.poster}
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-label={activeAsset.title}
             />
             <span className="poster-stage__title">{activeAsset.title}</span>
             <span className="poster-stage__mark">
               YOYO
               <br />
-              {activeAsset.id.toUpperCase()}
+              {activeAsset.id}
             </span>
             <span className="poster-stage__line" aria-hidden="true" />
           </div>
           <div className="poster-stage__selector" role="group" aria-label="选择动态海报素材">
-            {posterAssets.map((asset, index) => (
+            {motionPosterVideos.map((asset, index) => (
               <button
                 type="button"
                 key={asset.id}
@@ -80,11 +83,12 @@ export function MotionPoster() {
                 aria-label={'海报 ' + String(index + 1) + '：' + asset.title}
                 className={activeIndex === index ? 'is-active' : ''}
                 onClick={() => {
+                  if (index === activeIndex) return
+                  playback.pause()
                   setActiveIndex(index)
-                  setPlaying(false)
                 }}
               >
-                <img src={asset.path} alt="" loading="lazy" />
+                <img src={asset.asset.poster} alt="" loading="lazy" />
               </button>
             ))}
           </div>

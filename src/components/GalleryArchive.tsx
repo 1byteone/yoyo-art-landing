@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react'
 import { galleryCategories, galleryItems } from '../data/gallery'
 import { yoyoAssets } from '../data/yoyo-assets'
 import type { PreviewItem } from './ArtworkPreview'
-import { SectionHeading } from './SectionHeading'
 
 interface GalleryArchiveProps {
   onPreview: (item: PreviewItem) => void
@@ -23,25 +22,12 @@ export function GalleryArchive({ onPreview }: GalleryArchiveProps) {
   return (
     <section className="gallery-archive" id="gallery" aria-labelledby="gallery-title">
       <div className="gallery-archive__inner">
-        <div className="gallery-archive__head">
-          <SectionHeading
-            id="gallery-title"
-            eyebrow="05 / INTERACTIVE SHOWCASE"
-            title={
-              <>
-                十六个场景，
-                <br />
-                同一套视觉语法。
-              </>
-            }
-            description="每一件作品都来自同一套模块规则。按视觉方向筛选，打开详情查看画面内容与资产属性。"
-            number="16 SCENES"
-          />
-          <div className="gallery-archive__index" aria-hidden="true">
-            <span>YOYO</span>
-            <strong>01—16</strong>
-          </div>
-        </div>
+        <header className="shell-section-heading">
+          <h1 id="gallery-title">场景画廊</h1>
+          <a className="shell-inline-link" href="#scene-wall">
+            查看滚动场景墙 <ArrowUpRight aria-hidden="true" />
+          </a>
+        </header>
 
         <div className="filter-row" role="group" aria-label="筛选作品类别">
           {galleryCategories.map((category) => {

@@ -1,0 +1,423 @@
+:is(.shell-main, .shell-view-bar)[data-mode='creative'] {
+  --ornament-frame: url('/assets/creative-ui/card-outer-frame.webp');
+  --ornament-matte: url('/assets/creative-ui/card-inner-frame.webp');
+  --ornament-mount: url('/assets/creative-ui/image-edgemount.webp');
+  --ornament-button: url('/assets/creative-ui/button-primary-inlay.webp');
+  --ornament-icon: url('/assets/creative-ui/icon-plinth.webp');
+  --ornament-sweep: url('/assets/creative-ui/effect-focus-sweep.webp');
+}
+
+.shell-main[data-mode='creative']
+  :is(.key-stage__canvas, .lab-directory__links a[data-preview])::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 0 solid transparent;
+  border-image: var(--ornament-frame) 100 180 / var(--ornament-rail) stretch;
+  content: '';
+  pointer-events: none;
+}
+
+.shell-main[data-mode='creative'] .key-stage__canvas {
+  --ornament-rail: clamp(1.45rem, 3.45vw, 2.9rem) clamp(2.5rem, 5.6vw, 5rem);
+}
+
+.shell-main[data-mode='creative'] .key-stage__canvas::before {
+  inset: clamp(0.28rem, 0.6vw, 0.5rem);
+}
+
+.shell-main[data-mode='creative'] .key-stage__art-space {
+  inset: clamp(1.05rem, 2.5vw, 2rem);
+}
+
+.shell-main[data-mode='creative'] .key-stage__print {
+  overflow: visible;
+  outline: 0;
+}
+
+.shell-main[data-mode='creative'] .key-stage__print img {
+  border-radius: inherit;
+}
+
+.shell-main[data-mode='creative'] .key-stage__print::before,
+.shell-main[data-mode='creative'] .key-stage__print::after {
+  position: absolute;
+  z-index: 1;
+  content: '';
+  pointer-events: none;
+}
+
+.shell-main[data-mode='creative'] .key-stage__print::before {
+  inset: -0.38rem;
+  border: 0 solid transparent;
+  border-image: var(--ornament-matte) 86 104 / 0.7rem stretch;
+}
+
+.shell-main[data-mode='creative'] .key-stage__print::after {
+  inset: -0.28rem -0.29rem auto auto;
+  inline-size: clamp(1.2rem, 2.4vw, 1.9rem);
+  aspect-ratio: 320 / 277;
+  background: var(--ornament-mount) top right / contain no-repeat;
+}
+
+.shell-main[data-mode='creative'] .lab-directory__links a[data-preview] {
+  --ornament-rail: 1.5rem 2.55rem;
+  padding: max(var(--craft-gap), 1.05rem) max(var(--craft-gap), 1.2rem);
+}
+
+.shell-main[data-mode='creative'] .lab-directory__links a[data-preview='scene'] {
+  --ornament-rail: clamp(1.6rem, 3vw, 2.35rem) clamp(2.7rem, 5vw, 4rem);
+}
+
+.shell-main[data-mode='creative'] .lab-directory__links a[data-preview]:is(:hover, :focus-visible) {
+  background: var(--craft-deep);
+}
+
+.shell-main[data-mode='creative'] .lab-directory__links a[data-preview] > svg {
+  position: relative;
+  z-index: 2;
+  inline-size: 2.15rem;
+  block-size: 2.15rem;
+  padding: 0.54rem;
+  border: 0;
+  background:
+    linear-gradient(var(--craft-edge), var(--craft-edge)),
+    var(--ornament-icon) center / 100% 100% no-repeat;
+  background-blend-mode: multiply;
+}
+
+.shell-main[data-mode='creative'] .lab-directory__links a:has(.lab-directory__section-icon) {
+  position: relative;
+  grid-template: 'icon title arrow' auto 'icon description arrow' auto / auto minmax(0, 1fr) auto;
+  column-gap: clamp(0.55rem, 1.6vw, 1rem);
+  padding: 0.95rem clamp(0.65rem, 1.65vw, 1.2rem);
+  background: linear-gradient(115deg, var(--yoyo-tint), var(--paper) 70%);
+}
+
+.shell-main[data-mode='creative']
+  .lab-directory__links
+  a:has(.lab-directory__section-icon)::before {
+  position: absolute;
+  inset: 0.2rem;
+  border: 0 solid transparent;
+  border-image: var(--ornament-matte) 86 104 / 0.4rem stretch;
+  opacity: 0.33;
+  content: '';
+  pointer-events: none;
+}
+
+.shell-main[data-mode='creative'] .lab-directory__section-icon {
+  display: grid;
+  inline-size: clamp(2.15rem, 4vw, 2.75rem);
+  aspect-ratio: 1;
+  grid-area: icon;
+  place-items: center;
+  border: thin solid var(--yoyo-rule);
+  border-radius: var(--craft-control-radius);
+  background: var(--paper);
+  color: var(--purple-deep);
+}
+
+.shell-main[data-mode='creative'] .lab-directory__section-icon svg {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+  stroke-width: 1.65;
+}
+
+.shell-main[data-mode='creative'] .lab-directory__links a:has(.lab-directory__section-icon) > svg {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0.38rem;
+  border: thin solid var(--yoyo-rule);
+  border-radius: var(--craft-control-radius);
+  background: var(--paper);
+  transition: transform var(--craft-motion);
+}
+
+.shell-main[data-mode='creative']
+  .lab-directory__links
+  a:has(.lab-directory__section-icon):is(:hover, :focus-visible) {
+  border-color: var(--purple);
+  background: var(--yoyo-tint);
+}
+
+.shell-main[data-mode='creative']
+  .lab-directory__links
+  a:has(.lab-directory__section-icon):is(:hover, :focus-visible)
+  > svg {
+  transform: translateX(0.12rem);
+}
+
+.shell-main[data-mode='creative'] .key-stage__utility svg {
+  inline-size: 1.45rem;
+  block-size: 1.45rem;
+  padding: 0.26rem;
+  background: var(--ornament-icon) center / 100% 100% no-repeat;
+}
+
+.shell-main[data-mode='creative'] .key-stage__actions .key-stage__download {
+  position: relative;
+}
+
+.shell-main[data-mode='creative'] .key-stage__download::before,
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__download::before {
+  position: absolute;
+  inset: 0.09rem;
+  border: 0 solid transparent;
+  border-image: var(--ornament-button) 36 76 / 0.5rem 1.25rem stretch;
+  content: '';
+  pointer-events: none;
+}
+
+.shell-main[data-mode='creative'] .asset-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--craft-gap);
+  border: 0;
+}
+
+.shell-main[data-mode='creative'] .asset-entry {
+  grid-template: 'preview preview' auto 'meta icon' 1fr / minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.55rem;
+  padding: 0.45rem;
+  border: thin solid var(--craft-edge);
+  border-radius: var(--craft-radius);
+  background: var(--craft-deep);
+  color: var(--paper);
+}
+
+.shell-main[data-mode='creative'] .asset-entry:is(:hover, :focus-visible) {
+  border-color: var(--purple);
+  background: var(--craft-panel);
+}
+
+.shell-main[data-mode='creative'] .asset-entry__preview {
+  grid-area: preview;
+  height: auto;
+  aspect-ratio: 1.6;
+  border-radius: var(--craft-control-radius);
+}
+
+.shell-main[data-mode='creative'] .asset-entry__preview:has(img)::after {
+  position: absolute;
+  inset: 0.2rem;
+  border: 0 solid transparent;
+  border-image: var(--ornament-matte) 86 104 / 0.4rem stretch;
+  content: '';
+  pointer-events: none;
+}
+
+.shell-main[data-mode='creative'] .asset-entry__preview img {
+  position: absolute;
+  inset: 0;
+  padding: 0.52rem;
+}
+
+.shell-main[data-mode='creative'] .asset-entry__meta {
+  grid-area: meta;
+  padding: 0.12rem 0.12rem 0.35rem 0.25rem;
+}
+
+.shell-main[data-mode='creative'] .asset-entry__meta strong {
+  color: var(--paper);
+}
+
+.shell-main[data-mode='creative'] .asset-entry__meta > span:nth-child(2) {
+  color: var(--craft-soft-ink);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.shell-main[data-mode='creative'] .asset-entry .asset-status {
+  border-radius: 0.2rem;
+  background: var(--yoyo-tint);
+  color: var(--purple-deep);
+}
+
+.shell-main[data-mode='creative'] .asset-entry > svg {
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  grid-area: icon;
+  margin-inline-end: 0.15rem;
+  padding: 0.41rem;
+  background: var(--ornament-icon) center / contain no-repeat;
+  color: var(--paper);
+}
+
+.shell-main[data-mode='creative'] .asset-entry:is(:hover, :focus-visible) > svg {
+  color: var(--craft-accent);
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__layout {
+  border-radius: inherit;
+  background: var(--craft-deep);
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__image-wrap:not(.is-empty) {
+  position: relative;
+  padding: var(--craft-gap);
+  background: var(--yoyo-grid), var(--craft-panel);
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__image-wrap:not(.is-empty)::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0.25rem;
+  border: 0 solid transparent;
+  border-image: var(--ornament-frame) 100 180 / 1.55rem 2.55rem stretch;
+  content: '';
+  pointer-events: none;
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__image-wrap
+  img {
+  min-block-size: 0;
+  block-size: auto;
+  max-block-size: min(68dvh, 38rem);
+  background: var(--paper-warm);
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__image-wrap
+  video {
+  max-block-size: 100%;
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__copy {
+  justify-content: flex-start;
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__copy
+  h2 {
+  font-family: var(--sans);
+  font-size: clamp(1.2rem, 3vw, 1.75rem);
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__details {
+  order: 1;
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__details
+  > div {
+  border-color: var(--craft-edge);
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__details
+  :is(dt, dd) {
+  font-size: 0.76rem;
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__copy
+  .artwork-dialog__download {
+  position: relative;
+  flex: none;
+  min-block-size: var(--craft-control-size);
+  padding: 0.55rem 0.95rem;
+  border: 0;
+  border-radius: var(--craft-control-radius);
+  background: var(--craft-accent);
+  color: var(--ink);
+  font-size: var(--body-font-size);
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__download:hover {
+  filter: brightness(1.08);
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__close {
+  width: var(--craft-control-size);
+  height: var(--craft-control-size);
+  border: 0;
+  border-radius: var(--craft-control-radius);
+  background: var(--craft-deep) var(--ornament-icon) center / contain no-repeat;
+  color: var(--paper);
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog__close:hover {
+  color: var(--craft-accent);
+}
+
+.shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+  .artwork-dialog
+  :is(a, button):focus-visible {
+  outline-color: var(--craft-accent);
+}
+
+@media (max-width: 62rem) {
+  .shell-main[data-mode='creative'] .asset-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 42rem) {
+  .shell-main[data-mode='creative'] .asset-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shell-main[data-mode='creative'] .asset-entry > svg {
+    inline-size: 1.45rem;
+    block-size: 1.45rem;
+    padding: 0.32rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .shell-main[data-mode='creative']:is([data-view='assets'], [data-work-collection])
+    .artwork-dialog__image-wrap
+    img {
+    max-block-size: 100%;
+  }
+}
+
+.shell-main[data-mode='creative'] .key-stage :is(button, a):focus-visible,
+.shell-main[data-mode='creative'] .key-stage__option:has(:focus-visible) {
+  outline-color: var(--craft-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-main[data-mode='creative'] .key-stage__canvas::after,
+  .shell-main[data-mode='creative'] .lab-directory__links a[data-preview]::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: var(--ornament-sweep) left bottom / min(100%, 31rem) auto no-repeat;
+    content: '';
+    opacity: 0;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    transition: opacity var(--craft-motion);
+  }
+
+  .shell-main[data-mode='creative'] .lab-directory__links a[data-preview]::after {
+    z-index: -1;
+    background-position: left 76%;
+  }
+
+  .shell-main[data-mode='creative'] .key-stage:has(:focus-visible) .key-stage__canvas::after,
+  .shell-main[data-mode='creative'] .lab-directory__links a[data-preview]:focus-visible::after {
+    opacity: 0.46;
+  }
+
+  @media (hover: hover) {
+    .shell-main[data-mode='creative'] .key-stage__canvas:hover::after,
+    .shell-main[data-mode='creative'] .lab-directory__links a[data-preview]:hover::after {
+      opacity: 0.46;
+    }
+  }
+}
